@@ -471,6 +471,42 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 [data-theme="dark"] .usage-guide-scroll details[open] summary { color: var(--primary); }
 #usageGuideClose { flex-shrink: 0; margin-top: 8px; }
 #usageGuideModal .modal-close { inset-inline-end: 12px; inset-inline-start: auto; }
+
+/* Print analysis in the current page, without a pop-up or iframe. */
+#analysisPrintRoot { display: none !important; }
+@media print {
+    html:has(body.analysis-print-active), body.analysis-print-active {
+        background: #fff !important; color: #1a1a1a !important;
+        margin: 0 !important; padding: 0 !important; min-height: 0 !important;
+        height: auto !important; overflow: visible !important;
+    }
+    body.analysis-print-active > :not(#analysisPrintRoot) { display: none !important; }
+    body.analysis-print-active > #analysisPrintRoot {
+        display: block !important; position: static !important;
+        width: 100% !important; max-width: none !important; margin: 0 !important;
+        padding: 0 !important; overflow: visible !important;
+        background: #fff !important; color: #1a1a1a !important;
+        font: 14px/1.5 'Segoe UI', Tahoma, sans-serif;
+        direction: rtl; text-align: right;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    #analysisPrintRoot * { box-sizing: border-box; }
+    #analysisPrintRoot .header-print { text-align: center; border-bottom: 3px solid #d4af37; padding-bottom: 14px; margin-bottom: 20px; }
+    #analysisPrintRoot .header-print h1 { margin: 0 0 6px; color: #aa8c2c; font-size: 22px; }
+    #analysisPrintRoot .header-print p { margin: 2px 0; color: #666; font-size: 12px; }
+    #analysisPrintRoot h3 { break-after: avoid; page-break-after: avoid; }
+    #analysisPrintRoot table { width: 100%; min-width: 0 !important; border-collapse: collapse; margin: 12px 0; table-layout: auto; }
+    #analysisPrintRoot thead { display: table-header-group; }
+    #analysisPrintRoot tr { break-inside: avoid; page-break-inside: avoid; }
+    #analysisPrintRoot th, #analysisPrintRoot td { padding: 9px 7px; border: 1px solid #ddd; text-align: center; font-size: 12px; color: #1a1a1a; overflow-wrap: anywhere; }
+    #analysisPrintRoot th { background: #d4af37; color: #fff; font-weight: bold; }
+    #analysisPrintRoot tr:nth-child(even) td { background: #f9f9f9; }
+    #analysisPrintRoot .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 16px 0; break-inside: avoid; page-break-inside: avoid; }
+    #analysisPrintRoot .summary-box { display: block; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; text-align: center; margin: 0; background: #fff; }
+    #analysisPrintRoot .summary-box h4 { margin: 0 0 6px; font-size: 12px; color: #666; font-weight: normal; }
+    #analysisPrintRoot .summary-box .val { font-size: 18px; font-weight: bold; color: #1a1a1a; }
+    #analysisPrintRoot .footer-print { text-align: center; color: #888; font-size: 11px; margin-top: 20px; padding-top: 12px; border-top: 1px solid #ddd; }
+}
 </style>
 </head>
 <body class="mode-normal">
@@ -682,7 +718,7 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <div class="save-container" id="saveContainer">
 <div class="save-flex">
 <div class="analysis-buttons">
-<button class="btn-print-analysis" onclick="printAnalysisInNewPage()">🖨️ <span id="btnPrintAnalysisText">طباعة التحليل</span></button>
+<button class="btn-print-analysis" onclick="printAnalysisInCurrentPage()">🖨️ <span id="btnPrintAnalysisText">طباعة التحليل</span></button>
 <button class="btn-excel-analysis" onclick="exportAnalysisToExcel()">📊 <span>Excel</span></button>
 <button class="btn-share-analysis" onclick="shareAnalysisAsPDF()">📄 <span id="btnShareAnalysisText">إرسال PDF</span></button>
 </div>
@@ -2036,7 +2072,7 @@ function generateAnalysisComparisonHTML() {
     html += `<table><thead><tr><th>${taxDescription()}</th><th>قبل الخصم</th><th>بعد الخصم</th></tr></thead><tbody>${[['الزيادة قبل الضريبة',beforeTax.grossTotal,afterTax.grossTotal],['الضريبة لكل غرام',beforeTax.taxPerGram,afterTax.taxPerGram],['إجمالي الضريبة',beforeTax.taxTotal,afterTax.taxTotal],['المصنعية والفائدة التقديرية',beforeTax.makingTotal,afterTax.makingTotal],['صافي الفرق لكل غرام',beforeTax.netPerGram,afterTax.netPerGram]].map(([k,a,b])=>`<tr><td>${k}</td><td>${quoteNumber(a)}</td><td>${quoteNumber(b)}</td></tr>`).join('')}</tbody></table><p>${quoteStatus(totalShopProfit)} / ${quoteStatus(totalShopProfitAfter)}</p><p>${discount.calculated?'':taxUI().noDiscount}</p><p>${taxUI().hint}</p>`;
     return html;
 }
-function printAnalysisInNewPage() {
+function printAnalysisInCurrentPage() {
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
     const marketPrice = parseFloat(document.getElementById('marketPriceDisplay').value) || 0;
     const totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
@@ -2044,16 +2080,32 @@ function printAnalysisInNewPage() {
         alert('⚠️ الرجاء إدخال بيانات التحليل أولاً (الوزن، سعر السوق، السعر المعروض) ثم اضغط "تحليل السعر المعروض"');
         return;
     }
-    const htmlContent = generateAnalysisComparisonHTML();
-    const fullHtml = wrapPDFContent(htmlContent);
-    const win = window.open('', '_blank');
-    if (!win) { alert('⚠️ الرجاء السماح بالنوافذ المنبثقة (Pop-up)'); return; }
-    win.document.open();
-    win.document.write(fullHtml);
-    win.document.close();
-    setTimeout(() => {
-        try { win.focus(); win.print(); } catch(e) { console.error(e); }
-    }, 700);
+    let root = document.getElementById('analysisPrintRoot');
+    if (!root) {
+        root = document.createElement('section');
+        root.id = 'analysisPrintRoot';
+        root.setAttribute('dir', 'rtl');
+        root.setAttribute('lang', 'ar');
+        document.body.appendChild(root);
+    }
+    root.innerHTML = generateAnalysisComparisonHTML();
+    const footer = document.createElement('div');
+    footer.className = 'footer-print';
+    footer.textContent = 'تم الإنشاء بواسطة حاسبة الذهب الذكية - البحرين 🇧🇭 — ' + getFormattedDateTime();
+    root.appendChild(footer);
+    document.body.classList.add('analysis-print-active');
+    // Native print dialog in this document; no window.open and no navigation.
+    const restore = () => {
+        document.body.classList.remove('analysis-print-active');
+        window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore, { once: true });
+    try {
+        window.print();
+    } catch (error) {
+        restore();
+        console.error('Analysis print failed:', error);
+    }
 }
 function shareAnalysisAsPDF() {
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
@@ -2598,7 +2650,7 @@ const translations = {
         themeDay: "الوضع النهاري", themeNight: "الوضع الليلي", btnRefreshBullionGold: "تحديث أسعار الذهب 🔄",
         summaryTotalGoldTitle: "السعر الكلي لوزن الذهب اليوم حسب التسعير العالمية (بدون احتساب المصنعية+الفائدة+الضريبة)",
         summaryTotalProfitTitle: "صافي الفرق للمحل مقارنة بسعر السوق بعد خصم الضريبة",
-        quoteNetProfitStatus: "🟢 فائض تقديري للمحل بعد الضريبة", quoteNetLossStatus: "🔴 خسارة تقديرية مقارنة بسعر السوق", quoteNetNeutralStatus: "⚪ السعر يغطي قيمة الذهب والضريبة فقط", quoteGrossLabel: "الفرق قبل الضريبة", quoteTaxLabel: "الضريبة التقديرية",
+        quoteNetProfitStatus: "🟢 فائض تقديري للمحل بعد الضريبة", quoteNetLossStatus: "🔴 خسارة تقديرية للمحل مقارنة بسعر السوق", quoteNetNeutralStatus: "⚪ السعر يغطي قيمة الذهب والضريبة فقط للمحل", quoteGrossLabel: "الفرق قبل الضريبة", quoteTaxLabel: "الضريبة التقديرية",
         summaryTotalProfitAfterTitle: "صافي الفرق الكلي للمحل بعد الخصم وخصم الضريبة مقارنة بسعر السوق", discountChargesTitle: "تفاصيل الضريبة والمصنعية وفائدة المحل بعد الخصم", discountMarkupLabel: "الزيادة عن سعر السوق (شاملة الضريبة) لكل غرام", discountBelowMarketLabel: "سعر المحل بعد الخصم أقل من سعر السوق لكل غرام", discountEqualMarketLabel: "السعر بعد الخصم يساوي سعر السوق قبل الضريبة",
         shopProfitStatus: "🟢 المحل ربحان", shopLossStatus: "🔴 المحل خسران", shopNeutralStatus: "⚪ لا ربح ولا خسارة",
         bullionMainTitle: "📊 المتوسط السعري للسبائك",

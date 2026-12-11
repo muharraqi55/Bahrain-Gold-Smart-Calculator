@@ -5,6 +5,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){
+    var pref='system';
+    try { var saved=JSON.parse(localStorage.getItem('goldData_Muharraqi_CleanStart1')||'{}'); if(['system','light','dark'].includes(saved.themePreference)) pref=saved.themePreference; } catch(e){}
+    var dark=pref==='dark'||(pref==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+})();
+</script>
 <title>مقارنة الاسعار بين محلات الذهب - البحرين 🇧🇭</title>
 <script>
 /* ============================================================
@@ -313,6 +322,18 @@ body.mode-normal #box2_2,
 body.mode-normal #profitPerGramCard2Box { display: none !important; }
 body.mode-normal #quotedPriceLayout #summaryBox1 { grid-template-columns: minmax(0, 1fr); }
 body.mode-normal #box2_1 .normal-discount-total-note { display: block; }
+:root[data-theme="light"] { color-scheme: light; --negotiation-bg:#eaf6ee; --negotiation-border:#2e7d32; }
+:root[data-theme="dark"] { color-scheme: dark; --negotiation-bg:#192b22; --negotiation-border:#81c784; }
+#box2_1 .normal-discount-total-note, #box2_2.active { border:2px solid var(--negotiation-border); background:var(--negotiation-bg); border-radius:12px; padding:14px 8px; text-align:center; overflow-wrap:anywhere; }
+#box2_1 .normal-discount-total-note { margin-top:14px; }
+.negotiation-label { color:var(--text-main); font-size:calc(15px * var(--font-scale)); font-weight:700; line-height:1.5; }
+.negotiation-value, #box2_2.active #totalWithProfit { font-size:calc(30px * var(--font-scale)); line-height:1.3; font-weight:800; font-variant-numeric:tabular-nums; color:var(--success); margin:8px 0; overflow-wrap:anywhere; }
+.negotiation-value small, #box2_2.active #totalWithProfit .currency { font-size:0.5em; color:inherit; }
+#box2_2.active h3 { display:block; min-height:0; }
+.negotiation-hint { font-size:calc(12px * var(--font-scale)); color:var(--text-sub); }
+.negotiation-saving { font-size:calc(13px * var(--font-scale)); font-weight:700; margin-top:8px; padding-top:8px; border-top:1px solid var(--negotiation-border); }
+@media(max-width:480px){.negotiation-value,#box2_2.active #totalWithProfit{font-size:clamp(22px,calc(27px * var(--font-scale)),36px);}}
+
 .normal-discount-total-note { display: none; }
 body.mode-normal #box2_1:not(.active) .normal-discount-total-note { display: none !important; }
 body.mode-normal #summaryBox2 { grid-template-columns: 1fr !important; }
@@ -559,6 +580,31 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
     body > header .menu-btn { font-size:25px; }
   }
 }
+
+/* Compact explanations are exclusive to normal display mode. */
+.simple-shop-result, .simple-market-value { display: none; }
+body.mode-normal .simple-shop-result { display: grid; gap: 8px; text-align: center; min-width: 0; }
+body.mode-normal #box1_1.active .simple-market-value { display: block; }
+body.mode-normal #totalShopProfitBox > :not(.simple-shop-result),
+body.mode-normal #totalShopProfitAfterBox > :not(.simple-shop-result) { display: none !important; }
+.simple-shop-title { font-size: calc(16px * var(--font-scale)); line-height: 1.5; font-weight: 700; overflow-wrap: anywhere; }
+.simple-shop-line { padding: 7px 4px; border-top: 1px solid var(--border-color); font-size: calc(13px * var(--font-scale)); line-height: 1.6; overflow-wrap: anywhere; }
+.simple-shop-line strong { display: inline; font-weight: 700; }
+.simple-shop-equation { display: block; font-size: calc(12px * var(--font-scale)); color: var(--text-main); margin-top: 3px; overflow-wrap: anywhere; }
+/* Emphasize the full profit/loss total equation, independently of the B control. */
+.simple-shop-title + .simple-shop-line .simple-shop-equation { font-size: calc(17px * var(--font-scale)); font-weight: 700; line-height: 1.65; }
+.simple-shop-title + .simple-shop-line .simple-shop-equation strong { font-weight: 800; }
+.simple-shop-hint, .simple-market-value { font-size: calc(11px * var(--font-scale)); color: var(--text-sub); line-height: 1.6; overflow-wrap: anywhere; }
+.simple-market-value { border-top: 1px dashed var(--border-color); margin-top: 9px; padding-top: 7px; }
+
+#discountTypeContainer { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:8px; }
+#discountTypeContainer .radio-group { margin:0; padding:9px 7px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-card); min-width:0; overflow-wrap:anywhere; line-height:1.45; }
+#discountNormalLabel { grid-column: 1 / -1; }
+#discountTypeContainer .radio-group:has(input:checked) { border-color:var(--primary); box-shadow:inset 0 0 0 1px var(--primary); }
+#discountTypeContainer .radio-group input { flex:none; margin:0; }
+@media(max-width:350px){#discountTypeContainer{grid-template-columns:1fr;}}
+.making-settings {padding:12px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-body);}
+.making-switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;margin:0;}.making-switch input{width:22px;height:22px;flex:none;accent-color:var(--primary);}.making-preview{font-size:calc(12px * var(--font-scale));color:var(--text-sub);line-height:1.6;margin-top:7px;overflow-wrap:anywhere;}.making-settings [hidden]{display:none!important;}#makingFields{margin-top:12px;}.making-fixed-detail{border-top:1px solid var(--border-color);margin-top:6px;padding-top:6px;}
 </style>
 </head>
 <body class="mode-normal">
@@ -582,8 +628,8 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <button type="button" class="font-btn font-bold-btn" id="fontBold" onclick="toggleFontBold()" aria-label="خط عريض" aria-pressed="false">B</button>
 <output id="fontScaleReadout" class="font-scale-readout" aria-live="polite">120%</output>
 </div>
-<button class="theme-toggle-btn" onclick="toggleTheme()">
-<span id="themeIcon">🌙</span> <span id="themeText">الوضع الليلي</span>
+<button type="button" class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">
+<span id="themeIcon">◐</span> <span id="themeText">حسب النظام</span>
 </button>
 </div>
 <div class="header-right" id="headerToolsActions">
@@ -658,12 +704,18 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <label id="lblTotalPrice" for="totalPrice">سعر الذهب الكلي المعروض بالمحل (د.ب):</label>
 <input type="number" id="totalPrice" min="0" step="any" onkeypress="return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 46" oninput="if(this.value < 0) this.value = 0; saveDraft();">
 </div>
+<div class="making-settings form-group">
+<label class="making-switch"><input type="checkbox" id="makingKnown" onchange="makingChanged()"><span id="makingToggleText">المصنعية معلومة (اختياري)</span></label>
+<div id="makingFields" hidden><label for="makingInput" id="makingInputLabel">المصنعية الثابتة لكل غرام (د.ب)</label><input id="makingInput" type="number" min="0" step="any" inputmode="decimal" placeholder="0.000" oninput="makingChanged()"><div id="makingTotalPreview" class="making-preview" aria-live="polite"></div></div>
+<div id="makingHint" class="making-preview">عند التفعيل تُفصل المصنعية عن فائدة المحل.</div>
+</div>
 <button class="btn-calc" id="btnCalc1" onclick="calculateProfit()">تحليل السعر المعروض</button>
 <div id="draftIndicator" class="draft-indicator">💾 تم استرجاع بياناتك السابقة</div>
 <div class="results-container" id="quotedPriceLayout">
 <div class="result-box" id="box1_1">
 <h3 id="resBox1Title">سعر لكل غرام في المحل +( المصنعية+الفائدة+الضريبة)</h3>
 <div class="value" id="pricePerGramStore">0.00 <span class="currency">د.ب</span></div>
+<div class="simple-market-value" id="simpleMarketValue"></div>
 </div>
 <div id="summaryBox1" class="summary-box-custom" style="display:none;">
 <div class="summary-item" id="totalGoldValueBox">
@@ -675,6 +727,7 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <div class="amount" id="totalShopProfitAmount">0.00 <span class="currency-sm">د.ب</span></div>
 <div class="status-text" id="profitStatusText"></div>
 <div class="quote-charge-formula" id="totalShopProfitFormula"></div>
+<div class="simple-shop-result" id="simpleShopBefore"></div>
 </div>
 </div>
 <div class="result-box" id="box1_2">
@@ -690,11 +743,10 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <input type="radio" name="discountType" value="normal" checked onchange="toggleDiscountType()">
 <span id="discountNormalText">خصم العادي (المفضل)</span>
 </label>
-<label class="radio-group" id="discountAdvancedLabel">
-<input type="radio" name="discountType" value="advanced" onchange="toggleDiscountType()">
-<span id="discountAdvancedText">خصم المتقدم</span>
-</label>
+<label class="radio-group" id="discountBreakLabel"><input type="radio" name="discountType" value="break" onchange="toggleDiscountType()"><span id="discountBreakText">⚖️ تعادل</span></label>
+<label class="radio-group" id="discountHalfLabel"><input type="radio" name="discountType" value="half" onchange="toggleDiscountType()"><span id="discountHalfText">½ نص ربح المحل</span></label>
 </div>
+<div id="discountAutoNote" role="status" style="display:none; margin:8px 0; padding:10px; border:1px solid var(--border-color); border-radius:8px; color:var(--text-sub); font-size:calc(12px * var(--font-scale)); line-height:1.6"></div>
 <div id="discountTypeDisabledMsg" style="display:none; background-color: rgba(198, 40, 40, 0.1); border: 1px solid var(--danger); padding: 10px; border-radius: 8px; margin-top: 8px; color: var(--danger); font-weight: bold;">⛔ لا يمكن الخصم لأن المحل خسران</div>
 </div>
 <div id="discountNormalSection">
@@ -716,7 +768,7 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <option value="18.5">18.5 د.ب</option><option value="19">19 د.ب</option><option value="19.5">19.5 د.ب</option>
 <option value="20">20 د.ب</option>
 </select>
-<small style="display:block; color:var(--text-sub); font-size:0.8em; margin-top:5px;">💡 اختر (مصنعية + فائدة + ضريبة) الإضافية التي ستعطيها للمحل لكل غرام</small>
+<small id="normalMakingHint" style="display:block; color:var(--text-sub); font-size:0.8em; margin-top:5px;"></small>
 </div>
 <div class="form-group">
 <label id="lblAdoptedWeightNormal">الوزن الكلي المعتمد (غرام):</label>
@@ -724,10 +776,10 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 </div>
 <button class="btn-calc" id="btnCalcNormal" onclick="calculateNormalDiscount()">احسب التكلفة</button>
 </div>
-<div id="discountAdvancedSection" style="display:none;">
+<div id="discountAdvancedSection" hidden inert aria-hidden="true" style="display:none !important;">
 <div class="form-group">
 <label id="lblMinProfit" for="minProfitSelect">الحد الأدنى للزيادة عن سعر السوق (شاملة الضريبة) (د.ب):</label>
-<select id="minProfitSelect" class="form-control" onchange="updateDiscountFieldStatus()">
+<select id="minProfitSelect" class="form-control" onchange="updateDiscountFieldStatus(); calculateCustomPrice()">
 <option value="1">1 د.ب</option><option value="2">2 د.ب</option><option value="3">3 د.ب</option>
 <option value="4" selected>4 د.ب (الافتراضي)</option><option value="5">5 د.ب</option>
 <option value="6">6 د.ب</option><option value="7">7 د.ب</option><option value="8">8 د.ب</option>
@@ -735,7 +787,7 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 </div>
 <div class="form-group">
 <label id="lblCustomProfit" for="customProfit">حدد قيمة الخصم للغرام الواحد (د.ب):</label>
-<input type="number" id="customProfit" min="0" step="any" placeholder="مثال: 1.5" onkeypress="return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 46" oninput="if(this.value < 0) this.value = 0;">
+<input type="number" id="customProfit" min="0" step="any" placeholder="مثال: 1.5" onkeypress="return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 46" oninput="if(this.value < 0) this.value = 0; calculateCustomPrice()">
 <div id="discountWarning" style="display:none; background-color: rgba(198, 40, 40, 0.1); border: 1px solid var(--danger); padding: 10px; border-radius: 8px; margin-top: 8px; color: var(--danger); font-weight: bold;">⛔ لا يمكن الخصم لأن الزيادة عن سعر السوق أقل من <span id="minProfitWarningDisplay">4</span> د.ب.</div>
 <div id="discountAllowed" style="display:none; background-color: rgba(46, 125, 50, 0.1); border: 1px solid var(--success); padding: 10px; border-radius: 8px; margin-top: 8px; color: var(--success); font-weight: bold;">✅ يمكنك الخصم، الحد الأقصى المسموح هو <span id="maxDiscountDisplay">0.00</span> د.ب</div>
 <div id="discountMinWarning" style="display:none; background-color: rgba(255, 165, 0, 0.1); border: 1px solid orange; padding: 10px; border-radius: 8px; margin-top: 8px; color: orange; font-weight: bold;">⚠️ الحد الأقصى للخصم هو <span id="maxDiscountWarningDisplay">0.00</span> د.ب.</div>
@@ -767,6 +819,7 @@ header h1 { font-size: calc(14px * var(--font-scale)); text-align: center; }
 <div class="amount" id="totalShopProfitAfterAmount">0.00 <span class="currency-sm">د.ب</span></div>
 <div class="status-text" id="profitAfterStatusText"></div>
 <div class="quote-charge-formula" id="totalShopProfitAfterFormula"></div>
+<div class="simple-shop-result" id="simpleShopAfter"></div>
 </div>
 </div>
 
@@ -1364,7 +1417,8 @@ function saveDraft() {
         const draft = {
             marketPrice: document.getElementById('marketPriceDisplay')?.value || '',
             weight: document.getElementById('totalWeight')?.value || '',
-            totalPrice: document.getElementById('totalPrice')?.value || ''
+            totalPrice: document.getElementById('totalPrice')?.value || '',
+            makingKnown:document.getElementById('makingKnown').checked,makingValue:document.getElementById('makingInput').value
         };
         localStorage.setItem('goldDraft_Muharraqi_CleanStart1', JSON.stringify(draft));
     } catch(e) {}
@@ -1374,6 +1428,7 @@ function restoreDraft() {
         const stored = localStorage.getItem('goldDraft_Muharraqi_CleanStart1');
         if (!stored) return;
         const draft = JSON.parse(stored);
+        document.getElementById('makingKnown').checked=draft.makingKnown===true;document.getElementById('makingInput').value=draft.makingValue??'';renderMakingControls();
         if (draft.marketPrice && !document.getElementById('marketPriceDisplay').value) document.getElementById('marketPriceDisplay').value = draft.marketPrice;
         if (draft.weight && !document.getElementById('totalWeight').value) document.getElementById('totalWeight').value = draft.weight;
         if (draft.totalPrice && !document.getElementById('totalPrice').value) document.getElementById('totalPrice').value = draft.totalPrice;
@@ -1665,7 +1720,7 @@ async function sharePDFDirect(htmlContent, filename, title) {
 
 function generateComparisonTableHTML(currency) {
     let html = `<div class="header-print"><h1>🇧🇭 مقارنة الاسعار بين محلات الذهب - البحرين</h1><p>📊 جدول مقارنة عروض المحلات</p><p>${getFormattedDateTime()}</p></div>`;
-    html += `<table><thead><tr><th>المحل</th><th>الوزن (غ)</th><th>السعر الإجمالي</th><th>سعر غرام المحل</th><th>صافي الفرق بعد الضريبة / غرام</th><th>الضريبة وصافي الفرق الكلي</th></tr></thead><tbody>`;
+    html += `<table><thead><tr><th>المحل</th><th>الوزن (غ)</th><th>السعر الإجمالي</th><th>سعر غرام المحل</th><th>صافي الفرق بعد الضريبة والمصنعية إن عُرفت / غرام</th><th>الضريبة وصافي الفرق الكلي</th></tr></thead><tbody>`;
     goldData.savedShops.forEach(shop => {
         let pgCell = shop.weight < 1 ? `<span style="color:#c62828; font-size:11px;">⚠️ الوزن < 1 غ<br><b style="color:#aa8c2c;">${shop.totalPrice.toFixed(3)} ${currency}</b><br>(السعر الكلي)</span>` : `${shop.pricePerGram.toFixed(3)} ${currency}`;
         html += `<tr><td style="font-weight:bold;">${shop.name}</td><td>${shop.weight.toFixed(2)}</td><td style="color:#aa8c2c;font-weight:bold;">${shop.totalPrice.toFixed(3)} ${currency}</td><td>${pgCell}</td><td style="font-weight:bold;color:${(savedQuote(shop)?.netTotal??0)<0?'#c62828':'#2e7d32'};">${quoteNumber(savedQuote(shop)?.netPerGram)} ${currency}</td><td>${savedQuoteHTML(shop,currency)}</td></tr>`;
@@ -1678,7 +1733,7 @@ function generateShopRowHTML(shop, currency) {
     html += `<div class="info-item"><span class="label">📦 الوزن الكلي:</span><span class="value">${shop.weight.toFixed(2)} غرام</span></div>`;
     html += `<div class="info-item"><span class="label">💰 السعر الإجمالي:</span><span class="value">${shop.totalPrice.toFixed(3)} ${currency}</span></div>`;
     html += shop.weight < 1 ? `<div class="info-item"><span class="label">📊 سعر غرام المحل:</span><span class="value" style="color:#c62828;">⚠️ الوزن < 1 غ - السعر الكلي: ${shop.totalPrice.toFixed(3)} ${currency}</span></div>` : `<div class="info-item"><span class="label">📊 سعر غرام المحل:</span><span class="value">${shop.pricePerGram.toFixed(3)} ${currency}</span></div>`;
-    html += `<div class="info-item"><span class="label">💵 صافي الفرق بعد الضريبة / غرام:</span><span class="value" style="color:${(savedQuote(shop)?.netTotal??0)<0?'#c62828':'#2e7d32'};">${quoteNumber(savedQuote(shop)?.netPerGram)} ${currency}</span></div>`;
+    html += `<div class="info-item"><span class="label">💵 صافي الفرق بعد الضريبة والمصنعية إن عُرفت / غرام:</span><span class="value" style="color:${(savedQuote(shop)?.netTotal??0)<0?'#c62828':'#2e7d32'};">${quoteNumber(savedQuote(shop)?.netPerGram)} ${currency}</span></div>`;
     html += `<div class="info-item">${savedQuoteHTML(shop,currency)}</div>`;
     if (shop.gps) {
         const accuracy = shop.gps.accuracy ? ` (دقة ${shop.gps.accuracy.toFixed(0)}م)` : '';
@@ -1760,7 +1815,7 @@ function renderTaxLabels() {
  const t=taxUI(); const ids={taxButton:'settings',breakButton:'breakTitle',taxRateLabel:'rate',taxCustom:'custom',taxMethodLabel:'method',taxEstimate:'estimate',taxInclusive:'inclusive',taxHint:'hint',taxSave:'save',taxReset:'reset',breakMarketLabel:'market',breakWeightLabel:'weight',breakHint:'breakHint'};
  Object.entries(ids).forEach(([id,k])=>document.getElementById(id).textContent=t[k]);
  document.getElementById('taxButton').textContent=t.settings+' ('+taxSettings().rate+'%)';
- document.getElementById('thProfit').textContent=t.net+' / '+(goldData.currentLang==='ar'?'غرام':'g');
+ document.getElementById('thProfit').textContent=({ar:'صافي الفرق (بعد المصنعية إن عُرفت)',en:'Net difference (after making charge if known)',hi:'शुद्ध अंतर (ज्ञात मेकिंग घटाकर)'})[goldData.currentLang]+' / '+(goldData.currentLang==='ar'?'غرام':'g');
  document.getElementById('optSortProfitAsc').textContent=t.buyer;
 }
 function openTaxPanel(kind) {
@@ -1776,12 +1831,12 @@ function saveTaxSettings(){const field=document.getElementById('taxRate');const 
  goldData.taxRate=r;goldData.taxMethod=document.getElementById('taxMethod').value;saveLocalData();renderTaxLabels();
  const a=document.getElementById('summaryBox1'),b=document.getElementById('summaryBox2');
  if(a.dataset.quote&&a.style.display!=='none'){const q=JSON.parse(a.dataset.quote);updateSummaryBox1(...q);renderQuotedChargeBreakdown(q[1],q[0],q[3]);}
- if(b.dataset.discount&&b.style.display!=='none')updateSummaryBox2(...JSON.parse(b.dataset.discount));
+ if(a.dataset.quote&&a.style.display!=='none')toggleDiscountType();
  renderComparisonTable();renderUsageGuide();closeTaxPanel();}
-function breakEvenValues(m,w){if(!Number.isFinite(m)||!Number.isFinite(w)||m<=0||w<=0)return null;const g=m/(1-taxFraction());return {gram:g,addition:g-m,total:g*w,tax:g*w*taxFraction()};}
-function renderBreakEven(){const d=breakEvenValues(Number(document.getElementById('breakMarket').value),Number(document.getElementById('breakWeight').value));const t=taxUI();document.getElementById('breakResults').innerHTML=d?[[t.breakGram,d.gram],[t.breakAdd,d.addition],[t.breakTotal,d.total],[t.breakTax,d.tax]].map(([k,v])=>`<div class="summary-item"><h4>${k}</h4><div class="amount"><bdi>${v.toFixed(3)}</bdi> <small>BHD</small></div></div>`).join('')+`<div style="grid-column:1/-1;text-align:center">${taxDescription()}</div>`:'';}
+function breakEvenValues(m,w,fixedMaking=currentMaking()){if(!makingReady()||!Number.isFinite(m)||!Number.isFinite(w)||m<=0||w<=0)return null;const g=(m+(validMaking(fixedMaking)?Number(fixedMaking):0))/(1-taxFraction());return {gram:g,addition:g-m,total:g*w,tax:g*w*taxFraction()};}
+function renderBreakEven(){const d=breakEvenValues(Number(document.getElementById('breakMarket').value),Number(document.getElementById('breakWeight').value));const t=taxUI();document.getElementById('breakHint').textContent=currentMaking()!==null?mkText().break:t.breakHint;document.getElementById('breakResults').innerHTML=d?[[t.breakGram,d.gram],[t.breakAdd,d.addition],[t.breakTotal,d.total],[t.breakTax,d.tax],...(currentMaking()!==null?[[mkText().fixed,currentMaking()],[mkText().total,currentMaking()*Number(document.getElementById('breakWeight').value)]]:[])].map(([k,v])=>`<div class="summary-item"><h4>${k}</h4><div class="amount"><bdi>${v.toFixed(3)}</bdi> <small>BHD</small></div></div>`).join('')+`<div style="grid-column:1/-1;text-align:center">${taxDescription()}</div>`:'';}
 function reportDiscount(m,w,total){const b=document.getElementById('summaryBox2');if(b.dataset.discount&&b.style.display!=='none'){const q=JSON.parse(b.dataset.discount);const a=document.getElementById('summaryBox1');const orig=a.dataset.quote?JSON.parse(a.dataset.quote):[];if(q[0]===m&&q[1]===w&&orig[3]===total&&q[2]>0)return {total:q[2],calculated:true};}return {total,calculated:false};}
-function savedQuoteHTML(shop,currency){const d=savedQuote(shop);if(!d)return '—';return `${taxUI().market}: ${quoteNumber(d.marketPrice)} ${currency}<br>${taxUI().tax}: ${quoteNumber(d.taxTotal)} ${currency}<br>${taxUI().net}: ${quoteNumber(d.netTotal)} ${currency}<br>${quoteStatus(d.netTotal)}<br>${taxDescription()}`;}
+function savedQuoteHTML(shop,currency){const d=savedQuote(shop);if(!d)return '—';return `${taxUI().market}: ${quoteNumber(d.marketPrice)} ${currency}<br>${taxUI().tax}: ${quoteNumber(d.taxTotal)} ${currency}<br>${d.knownMaking?mkText().net:taxUI().net}: ${quoteNumber(d.netTotal)} ${currency}<br>${d.knownMaking?`${mkText().fixed}: ${quoteNumber(d.fixedMakingPerGram)} ${currency}<br>${mkText().total}: ${quoteNumber(d.fixedMakingTotal)} ${currency}<br>`:mkText().unknown+'<br>'}${quoteStatus(d.netTotal,d.knownMaking)}<br>${taxDescription()}`;}
 
 function taxSettings() {
     const r = Number(goldData.taxRate ?? 10);
@@ -1790,28 +1845,44 @@ function taxSettings() {
 function taxFraction() { const t=taxSettings(); return t.rate / (t.method === 'inclusive' ? 100 + t.rate : 100); }
 function taxDescription() { const t=taxSettings(); return `${t.rate}% (${t.method === 'inclusive' ? taxUI().inclusive : taxUI().estimate})`; }
 function taxUI() { return taxTexts[goldData.currentLang] || taxTexts.ar; }
+const makingText = {
+ ar:{toggle:'المصنعية معلومة (اختياري)',input:'المصنعية الثابتة لكل غرام (د.ب)',hint:'فعّل الخيار إذا كانت المصنعية لكل غرام معلومة. ستُحسب فائدة المحل منفصلة عن المصنعية والضريبة، ولن تتغير المصنعية عند الخصم.',invalid:'أدخل قيمة المصنعية لكل غرام (صفر أو أكثر).',fixed:'المصنعية الثابتة لكل غرام',total:'إجمالي المصنعية الثابتة',unknown:'المصنعية غير معلومة',profit:'فائدة المحل لكل غرام (بدون المصنعية والضريبة)',profitTotal:'إجمالي فائدة المحل (بدون المصنعية والضريبة)',loss:'خسارة المحل التقديرية لكل غرام بعد المصنعية والضريبة',lossTotal:'إجمالي خسارة المحل التقديرية بعد المصنعية والضريبة',net:'صافي فائدة المحل بعد المصنعية والضريبة',after:'صافي فائدة المحل بعد الخصم والمصنعية والضريبة',positive:'🟢 فائض تقديري للمحل بعد المصنعية والضريبة',negative:'🔴 خسارة تقديرية للمحل بعد المصنعية والضريبة مقارنة بسعر السوق',neutral:'⚪ السعر يغطي قيمة الذهب والمصنعية والضريبة فقط للمحل',section:'ثانياً: حدد فائدة المحل لكل غرام (المصنعية والضريبة تُحسبان تلقائياً)',select:'اختر فائدة المحل فقط لكل غرام (د.ب):',normal:'الفائدة المختارة صافية بعد المصنعية والضريبة. تضاف المصنعية الثابتة وتحسب الضريبة من السعر الجديد.',break:'التعادل يغطي قيمة الذهب والمصنعية الثابتة والضريبة فقط.',half:'نصف الربح يخفض فائدة المحل التقديرية فقط بنسبة 50٪، دون تغيير المصنعية.',noProfit:'العرض الأصلي لا يغطي قيمة الذهب والمصنعية والضريبة مع فائض؛ لن نرفع السعر عليك.',oldNormal:'اختر الزيادة الشاملة للمصنعية والفائدة والضريبة لكل غرام.',guide:'عندما تكون المصنعية معلومة نفترض أنها تكلفة ثابتة منفصلة. الفائدة = السعر − قيمة الذهب − المصنعية − الضريبة. لا يمكن معرفة الربح الفعلي دون معرفة تكلفة شراء الذهب والمصنعية الفعلية للمحل. عند إيقاف الخيار تُحسب المصنعية والفائدة معاً كما في السابق.',neg:'الفائدة سالبة وفق التكلفة المفترضة؛ لا تعني بالضرورة خسارة فعلية.',combined:'المصنعية + الفائدة التقديرية (عند عدم معرفة المصنعية)'},
+ en:{toggle:'Making charge known (optional)',input:'Fixed making charge per gram (BHD)',hint:'Enable when the making charge per gram is known. Shop margin is separated from making charges and tax; making charges stay fixed during discounts.',invalid:'Enter a nonnegative making charge per gram.',fixed:'Fixed making charge per gram',total:'Total fixed making charge',unknown:'Making charge unknown',profit:'Shop margin per gram excluding making charge and tax',profitTotal:'Total shop margin excluding making charge and tax',loss:'Estimated shop loss per gram after making charge and tax',lossTotal:'Total estimated shop loss after making charge and tax',net:'Net shop margin after making charge and tax',after:'Net shop margin after discount, making charge and tax',positive:'🟢 Estimated surplus after making charge and tax',negative:'🔴 Estimated shortfall against market after making charge and tax',neutral:'⚪ Covers gold value, making charge and tax only',section:'Second: Choose shop margin per gram (making charge and tax calculated automatically)',select:'Select net shop margin per gram (BHD):',normal:'Selected margin excludes making charge and tax; both are calculated separately.',break:'Break-even covers market gold value, fixed making charge and tax only.',half:'Only the estimated net margin is halved; making charge stays fixed.',noProfit:'Original quote has no surplus after making charge and tax; price will not be increased.',oldNormal:'Select the total markup per gram including making charge, margin and tax.',guide:'Known making charge is treated as a fixed cost. Margin = price − market gold value − making charge − tax. Actual profit also depends on actual acquisition and manufacturing costs. Turn off to estimate the combined making charge and margin.',neg:'Negative margin under the assumed cost model, not proof of actual loss.',combined:'Estimated combined making charge and margin (if unknown)'},
+ hi:{toggle:'मेकिंग चार्ज ज्ञात है (वैकल्पिक)',input:'प्रति ग्राम निश्चित मेकिंग चार्ज (BHD)',hint:'ज्ञात मेकिंग चार्ज भरें। छूट में यह नहीं बदलेगा; मार्जिन और कर अलग होंगे।',invalid:'प्रति ग्राम शून्य या अधिक मेकिंग चार्ज भरें।',fixed:'प्रति ग्राम निश्चित मेकिंग चार्ज',total:'कुल निश्चित मेकिंग चार्ज',unknown:'मेकिंग चार्ज अज्ञात',profit:'प्रति ग्राम शुद्ध दुकान मार्जिन',profitTotal:'कुल शुद्ध दुकान मार्जिन',loss:'मेकिंग और कर के बाद प्रति ग्राम अनुमानित नुकसान',lossTotal:'मेकिंग और कर के बाद कुल अनुमानित नुकसान',net:'मेकिंग और कर के बाद शुद्ध मार्जिन',after:'छूट, मेकिंग और कर के बाद शुद्ध मार्जिन',positive:'🟢 मेकिंग और कर के बाद अनुमानित लाभ',negative:'🔴 मेकिंग और कर के बाद अनुमानित कमी',neutral:'⚪ केवल सोना, मेकिंग और कर कवर होते हैं',section:'दूसरा: प्रति ग्राम दुकान मार्जिन चुनें (मेकिंग और कर स्वतः)',select:'प्रति ग्राम शुद्ध मार्जिन (BHD):',normal:'चुना गया मार्जिन मेकिंग और कर से अलग है।',break:'बराबरी में सोना, निश्चित मेकिंग और कर शामिल हैं।',half:'केवल शुद्ध मार्जिन आधा होगा; मेकिंग स्थिर रहेगा।',noProfit:'मूल प्रस्ताव में अधिशेष नहीं है; कीमत नहीं बढ़ेगी।',oldNormal:'मेकिंग, मार्जिन और कर सहित प्रति ग्राम अतिरिक्त राशि चुनें।',guide:'ज्ञात मेकिंग चार्ज को निश्चित लागत मानते हैं। मार्जिन = कीमत − बाजार मूल्य − मेकिंग − कर। वास्तविक लाभ वास्तविक लागत पर निर्भर है। बंद करने पर मेकिंग और मार्जिन संयुक्त रहेंगे।',neg:'अनुमानित लागत पर ऋणात्मक मार्जिन वास्तविक नुकसान का प्रमाण नहीं।',combined:'अज्ञात होने पर मेकिंग और मार्जिन का अनुमानित योग'}
+};
+function mkText(){return makingText[goldData.currentLang]||makingText.ar;}
+function validMaking(v){return v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0;}
+function currentMaking(){const e=document.getElementById('makingInput');return document.getElementById('makingKnown').checked&&validMaking(e.value)?Number(e.value):null;}
+function makingReady(){return !document.getElementById('makingKnown').checked||currentMaking()!==null;}
+function setMaking(v){const known=validMaking(v);document.getElementById('makingKnown').checked=known;document.getElementById('makingInput').value=known?String(v):'';renderMakingControls();}
+function renderMakingControls(){const t=mkText(),enabled=document.getElementById('makingKnown').checked,fee=currentMaking(),w=Number(document.getElementById('totalWeight').value)||0,c=goldData.currentLang==='ar'?'د.ب':'BHD';document.getElementById('makingFields').hidden=!enabled;document.getElementById('makingToggleText').textContent=t.toggle;document.getElementById('makingInputLabel').textContent=t.input;document.getElementById('makingHint').textContent=t.hint;document.getElementById('makingTotalPreview').textContent=!enabled?'':fee===null?t.invalid:t.total+': '+quoteNumber(fee*w)+' '+c;document.getElementById('makingInput').setAttribute('aria-invalid',String(enabled&&fee===null));const l=translations[goldData.currentLang];document.getElementById('secTitle2').textContent=enabled?t.section:l.secTitle2;document.getElementById('lblNormalDiscount').textContent=enabled?t.select:l.lblNormalDiscount;document.getElementById('normalMakingHint').textContent=enabled?t.normal:t.oldNormal;const select=document.getElementById('normalDiscountSelect');let zero=select.querySelector('option[value="0"]');if(!zero){zero=new Option('0 BHD','0');select.prepend(zero);}zero.hidden=!enabled;zero.disabled=!enabled;if(!enabled&&select.value==='0')select.value='2';}
+function makingChanged(){renderMakingControls();saveDraft();const b=document.getElementById('summaryBox1');if(!makingReady()){refreshActiveDiscountQuote();setDiscountNote(mkText().invalid);return;}if(discountInputs())calculateProfit(true);else if(b.dataset.quote)refreshActiveDiscountQuote();}
+function makingStatus(net,known){const t=mkText();return known?(Math.abs(net)<0.0005?t.neutral:net>0?t.positive:t.negative):quoteStatusLegacy(net);}
 function savedQuote(shop) {
     const market = Number(shop.marketPrice ?? (shop.totalPrice/shop.weight-shop.profitPerGram));
-    return calculateQuotedChargeBreakdown(Number(shop.weight), market, Number(shop.totalPrice));
+    return calculateQuotedChargeBreakdown(Number(shop.weight), market, Number(shop.totalPrice), validMaking(shop.fixedMakingPerGram)?Number(shop.fixedMakingPerGram):null);
 }
-function quoteStatus(net) { const t=translations[goldData.currentLang]; return Math.abs(net)<0.0005 ? t.quoteNetNeutralStatus : net>0 ? t.quoteNetProfitStatus : t.quoteNetLossStatus; }
+function quoteStatusLegacy(net) { const t=translations[goldData.currentLang]; return Math.abs(net)<0.0005 ? t.quoteNetNeutralStatus : net>0 ? t.quoteNetProfitStatus : t.quoteNetLossStatus; }
+function quoteStatus(net,known=currentMaking()!==null){return makingStatus(net,known);}
 function quoteNumber(n) { return Number.isFinite(n) ? n.toFixed(3) : '—'; }
-function calculateQuotedChargeBreakdown(weight, marketPrice, totalPrice) {
+function calculateQuotedChargeBreakdown(weight, marketPrice, totalPrice, fixedMaking = currentMaking()) {
     if (![weight, marketPrice, totalPrice].every(n => Number.isFinite(n) && n > 0)) return null;
     const storePricePerGram = totalPrice / weight;
     const taxPerGram = storePricePerGram * taxFraction();
     const taxTotal = totalPrice * taxFraction();
     const totalAddition = totalPrice - marketPrice * weight;
     const addition = storePricePerGram - marketPrice;
-    const remainder = addition - taxPerGram;
+    const knownMaking=validMaking(fixedMaking), fixed=knownMaking?Number(fixedMaking):0;
+    const remainder = addition - taxPerGram - fixed;
+    const netTotal = totalAddition - taxTotal - fixed*weight;
     const epsilon = 1e-9;
     const state = addition < -epsilon ? 'below-market' : remainder < -epsilon ? 'tax-gap' : 'covered';
     return {
-        state, storePricePerGram, taxPerGram, taxTotal, addition, marketPrice, netTotal: totalAddition - taxTotal, netPerGram: remainder, grossTotal: totalAddition,
-        makingPerGram: state === 'covered' ? Math.max(0, remainder) : null,
-        makingTotal: state === 'covered' ? Math.max(0, totalAddition - taxTotal) : null,
+        state, storePricePerGram, taxPerGram, taxTotal, addition, marketPrice, netTotal, netPerGram: remainder, grossTotal: totalAddition, knownMaking, fixedMakingPerGram:knownMaking?fixed:null, fixedMakingTotal:knownMaking?fixed*weight:null,
+        makingPerGram: !knownMaking && state === 'covered' ? Math.max(0, remainder) : null,
+        makingTotal: !knownMaking && state === 'covered' ? Math.max(0, netTotal) : null,
         gapPerGram: state === 'tax-gap' ? -remainder : 0,
-        gapTotal: state === 'tax-gap' ? Math.max(0, taxTotal - totalAddition) : 0,
+        gapTotal: state === 'tax-gap' ? Math.max(0, -netTotal) : 0,
         savingPerGram: state === 'below-market' ? -addition : 0,
         savingTotal: state === 'below-market' ? -totalAddition : 0
     };
@@ -1844,6 +1915,13 @@ function renderQuotedChargeBreakdown(weight, marketPrice, totalPrice, targetId =
     let html = row(labels.tax, data?.taxPerGram ?? null, labels.taxTotal, data?.taxTotal ?? null, data ? `${fmt(data.storePricePerGram)} × ${taxSettings().rate} ÷ ${taxSettings().method === 'inclusive' ? 100 + taxSettings().rate : 100}` : '');
     if (!data) {
         html += row(labels.making, null, labels.makingTotal, null, '');
+    } else if (data.knownMaking) {
+        const t=mkText();
+        html += row(t.fixed,data.fixedMakingPerGram,t.total,data.fixedMakingTotal,'');
+        const loss=data.netTotal < -0.0005;
+        html += row(loss?t.loss:t.profit,Math.abs(data.netPerGram),loss?t.lossTotal:t.profitTotal,Math.abs(data.netTotal),`${fmt(data.storePricePerGram)} − ${fmt(marketPrice)} − ${fmt(data.fixedMakingPerGram)} − ${fmt(data.taxPerGram)}`,loss?'gap':'positive');
+        if(data.savingTotal>0)html+=row(labels.saving,data.savingPerGram,labels.savingTotal,data.savingTotal,'','positive');
+        html+=note(loss?t.neg:t.guide,loss?'gap':'positive',loss?'⚠️':'✓');
     } else if (data.state === 'covered') {
         html += row(labels.making, data.makingPerGram, labels.makingTotal, data.makingTotal, `${fmt(data.addition)} − ${fmt(data.taxPerGram)}`, 'positive');
         html += note(labels.covered, 'positive', '✓');
@@ -1903,6 +1981,8 @@ function applySmartDisplay(weight, marketPrice, totalPrice) {
 
     }
     renderQuotedChargeBreakdown(weight, marketPrice, totalPrice);
+    const simpleMarketNote = document.getElementById('simpleMarketValue');
+    if (simpleMarketNote) box1.appendChild(simpleMarketNote);
 }
 function toggleFabMenu() { const menu = document.getElementById('fabMenu'); const btn = document.getElementById('fabMainBtn'); if (menu.classList.contains('show')) closeFabMenu(); else { menu.classList.add('show'); btn.classList.add('active'); } }
 function closeFabMenu() { document.getElementById('fabMenu').classList.remove('show'); document.getElementById('fabMainBtn').classList.remove('active'); }
@@ -1922,7 +2002,7 @@ function clearAllData() {
     renderComparisonTable(); renderBullionTable(); renderJewelryTable();
     calculateBullionMetrics(); calculateJewelryMetrics();
     document.getElementById('comparisonSection').style.display = 'none';
-    document.getElementById('shopNameInput').value = ''; document.getElementById('totalWeight').value = ''; document.getElementById('totalPrice').value = '';
+    setMaking(null);document.getElementById('shopNameInput').value = ''; document.getElementById('totalWeight').value = ''; document.getElementById('totalPrice').value = '';
     document.getElementById('bullion-price').value = ''; document.getElementById('bullion-weight').value = '';
     document.getElementById('jewelry-price').value = ''; document.getElementById('jewelry-weight').value = '';
     document.getElementById('adoptedWeightDisplayNormal').value = ''; document.getElementById('adoptedWeightDisplayAdvanced').value = '';
@@ -1943,11 +2023,11 @@ function clearAllData() {
     document.getElementById('totalShopProfitAfterBox').classList.remove('profit', 'loss');
     document.getElementById('discountTypeDisabledMsg').style.display = 'block';
     document.getElementById('normalDiscountSelect').disabled = true; document.getElementById('btnCalcNormal').disabled = true;
-    document.getElementById('discountNormalLabel').classList.add('disabled'); document.getElementById('discountAdvancedLabel').classList.add('disabled');
+    document.getElementById('discountNormalLabel').classList.add('disabled');
     document.getElementById('customProfit').disabled = true; document.getElementById('customProfit').style.opacity = '0.6'; document.getElementById('customProfit').style.cursor = 'not-allowed';
     document.getElementById('btnCalcAdvanced').disabled = true; document.getElementById('btnCalcAdvanced').style.opacity = '0.5'; document.getElementById('btnCalcAdvanced').style.cursor = 'not-allowed';
     document.getElementById('discountWarning').style.display = 'block'; document.getElementById('discountAllowed').style.display = 'none'; document.getElementById('discountMinWarning').style.display = 'none';
-    lastStorePricePerGram = 0; lastStoreProfitPerGram = 0; lastTotalWeight = 0; editingShopId = null;
+    lastStorePricePerGram = 0; lastStoreProfitPerGram = 0; lastTotalWeight = 0; editingShopId = null; setDiscountNote(''); delete document.getElementById('summaryBox1').dataset.quote;
     document.getElementById('btnSaveShop').innerText = translations[goldData.currentLang].btnSaveShop;
     removeAttachedImage(1); removeAttachedImage(2); resolvedGPS = null;
     const gpsBtn = document.getElementById('btnGps'); gpsBtn.classList.remove('active', 'loading', 'error');
@@ -1963,15 +2043,19 @@ function clearAllData() {
 }
 document.addEventListener('click', function(e) { const fabContainer = document.getElementById('fabContainer'); if (fabContainer && !fabContainer.contains(e.target)) closeFabMenu(); });
 
-const usageGuideContent = {"ar": ["تعليمات الاستخدام", "دليل الحاسبة خطوة بخطوة. افتح أي عنوان لقراءة التفاصيل.", "إغلاق", [["١. جلب سعر الذهب والعيار", "اختر تلقائي لجلب أسعار الإنترنت، أو يدوي لإدخال سعر الغرام بنفسك، أو تاريخي لاختيار تاريخ وجلب سعره. اضغط تحديث الأسعار عند الحاجة. اختر عيار القطعة (24 أو 22 أو 21 أو 18) وتأكد أن السعر والعيار متطابقان. جميع المبالغ بالدينار البحريني."], ["٢. تحليل السعر المعروض", "أدخل وزن الذهب الفعلي بالغرام (بما فيه الكسور)، ثم السعر الكلي المعروض من المحل، واضغط تحليل السعر المعروض. سعر غرام المحل = السعر الكلي ÷ الوزن. قيمة الذهب بسعر السوق = سعر غرام السوق × الوزن. الزيادة الإجمالية = سعر المحل الكلي − قيمة الذهب بسعر السوق. للقطع الأقل من غرام، انتبه إلى أن بعض البطاقات تعرض قيمة القطعة كاملة؛ اقرأ عنوان البطاقة."], ["٣. الوضع العادي والمتقدم", "الوضع العادي يعرض فقط بطاقتي سعر الغرام وصافي الفرق بعد الضريبة في كل قسم. السعر النهائي بعد الخصم والتوفير من العرض الأصلي يظهران ضمن بطاقة سعر الغرام عند توفر الحساب. الوضع المتقدم يعيد إظهار كل البطاقات التفصيلية، بما فيها قيمة الذهب والضريبة والمصنعية والسعر النهائي. تغيير وضع العرض لا يغير الحسابات. وضع العرض مستقل عن نوع الخصم."], ["٤. الضريبة والمصنعية وصافي الفرق", "الضريبة التقديرية حسب نموذج الموقع = سعر المحل × 10 ÷ 100، لكل غرام وللقطعة كاملة. صافي الفرق = سعر المحل الكلي − قيمة الذهب بسعر السوق − الضريبة التقديرية. إذا كان موجباً، فهو فائض تقديري للمصنعية وفائدة المحل؛ إذا كان صفراً، فالسعر يغطي قيمة الذهب والضريبة المحسوبة؛ وإذا كان سالباً، فهو نقص مقارنة بقيمة السوق بعد الضريبة، وليس دليلاً على خسارة المحل الفعلية. عند عدم تغطية الضريبة، تعرض المصنعية بأنها غير قابلة للتحديد. إذا كان السعر أقل من السوق، يظهر مقدار التوفير مقابل سعر السوق.", "هذه ضريبة افتراضية وفق معادلة الموقع، لا استخراج للضريبة من سعر شامل لها ولا إثبات لضريبة الفاتورة. اطلب فاتورة توضح الضريبة والمصنعية، فتكلفة شراء المحل غير معروفة."], ["٥. الخصم العادي والخصم المتقدم", "الخصم العادي: اختر الإضافة التي تريد دفعها لكل غرام (مصنعية + فائدة + ضريبة). السعر المقترح للغرام = سعر السوق + الإضافة. الخصم المتقدم: اختر الحد الأدنى للزيادة عن السوق شاملاً الضريبة، ثم أدخل مقدار الخصم لكل غرام من سعر المحل المعروض. يطبق الموقع حد الخصم المتاح وفق هذه الإعدادات. إذا كان العرض أقل من السوق قد يعطل الموقع الخصم وفق قواعده الحالية.", "السعر النهائي = السعر المقترح للغرام × الوزن، والتوفير من العرض الأصلي = السعر الأصلي − السعر النهائي. إذا كانت النتيجة سالبة فأنت تدفع زيادة، لا توفر. يعاد حساب الضريبة من السعر الجديد، وليس الأصلي."], ["٦. مثال عملي", "سعر السوق 39.060، الوزن 40 غراماً، العرض 2000.000، والإضافة 2.000 للغرام. السعر المقترح 41.060 للغرام، والإجمالي 1642.400، والتوفير من العرض 357.600. الضريبة التقديرية 164.240، وقيمة الذهب 1562.400، وصافي الفرق −84.240 د.ب. هذا مثال حسابي وليس توصية بالشراء."], ["٧. حفظ عروض المحلات والمقارنة", "بعد التحليل، أدخل اسم المحل، وأرفق حتى صورتين للقطعة أو الفاتورة إن أردت. يمكنك إضافة الموقع عبر GPS بإذنك أو إدخال الإحداثيات يدوياً. اضغط حفظ العرض في الجدول. قارن العروض للوزن والعيار نفسيهما، واستعمل الترتيب وتعديل أو حذف العروض عند الحاجة. يمكنك طباعة التحليل أو تصديره Excel أو مشاركته PDF."], ["٨. السبائك والملبوس", "من القائمة الجانبية اختر المتوسط السعري للسبائك أو الملبوس. أدخل سعر الشراء الإجمالي والوزن والتاريخ، وحدد العيار للملبوس. احفظ العملية ثم حدّث سعر السوق لعرض القيمة التقديرية والربح أو الخسارة. متوسط سعر الغرام = إجمالي تكلفة الشراء ÷ إجمالي الوزن. في الملبوس قد تختلف العيارات؛ تحقق من العيار وسعره. السجل قابل للتعديل والحذف والطباعة والتصدير."], ["٩. حاسبة لو وTradingView", "زر لو يحول سعر الأونصة الذي تدخله إلى أسعار الغرام للعيارات المختلفة، ويمكنك استخدام قسم الاستثمار لتجربة سيناريوهات تغير السعر. TradingView يعرض الرسم البياني العالمي XAUUSD؛ يحتاج إلى الإنترنت. السيناريوهات افتراضية وليست توقعات مضمونة."], ["١٠. إعدادات الموقع والنسخ الاحتياطي", "يمكنك تغيير اللغة بين العربية والإنجليزية والهندية، وحجم الخط والوضع الليلي والنهاري. استخدم زر الترس لإدارة البيانات وتصدير نسخة احتياطية واستيرادها. تحفظ البيانات في المتصفح؛ احتفظ بنسخة قبل تغيير الجهاز أو المتصفح أو مسح بيانات الموقع. خيار مسح جميع البيانات يستلزم الانتباه. تعليمات مهمة قبل الشراء تبقى منفصلة عن هذا الدليل."]]], "en": ["Usage guide", "Open a section for step-by-step instructions.", "Close", [["1. Gold price and purity", "Use automatic internet prices, enter a manual price, or select a historical date and fetch its price. Refresh when needed. Select the matching karat (24, 22, 21 or 18). Amounts are in Bahraini dinars (BHD)."], ["2. Analyze a quote", "Enter the actual gold weight in grams, including fractions, and the shop’s total quoted price. Select Analyze. Shop price per gram = quoted total ÷ weight; market gold value = market price per gram × weight; gross difference = quoted total − market value. For items below one gram, check the card title: some cards display the whole item price."], ["3. Normal and advanced display", "Normal mode shows only the gram-price and net-after-tax cards in each section. The final discounted price and savings are included in the gram-price card when available. Advanced mode shows all detailed cards. Display mode does not change calculations and is separate from discount type."], ["4. Estimated tax, making charges and net difference", "Estimated tax under this model = shop price × 10 ÷ 100, per gram or total. Net difference = total shop price − market gold value − estimated tax. Positive means an estimated surplus, zero means gold value and modeled tax are covered, and negative means a shortfall against market value, not proof of actual loss. Making charges cannot be determined when the markup does not cover estimated tax. A below-market price shows the buyer’s market-price savings.", "This is an assumed tax model, not extraction of tax from a tax-inclusive price or confirmation of invoice tax. Check the actual invoice; the shop’s purchase cost is unknown."], ["5. Normal and advanced discounts", "Normal discount: choose the additional amount per gram including making charges, margin and tax. Target gram price = market price + addition. Advanced discount: choose the minimum gross markup and enter the discount per gram from the shop quote; the current rules limit available discounts and may disable discounts when the quote is below market.", "Final price = target price per gram × weight. Savings from the original offer = original price − final price; a negative value means extra cost. Estimated tax is recalculated from the new price."], ["6. Worked example", "Market price 39.060, weight 40 g, original quote 2000.000, addition 2.000 per gram. Target price 41.060/g, total 1642.400, original-offer savings 357.600, estimated tax 164.240, market value 1562.400 and net difference −84.240 BHD. Illustrative only."], ["7. Save and compare offers", "After analysis, enter the shop name, attach up to two item or invoice photos if desired, and optionally use GPS with permission or manual coordinates. Save the offer; compare matching weights and karats. Sort, edit or delete saved offers. Print, export Excel or share PDF."], ["8. Bullion and jewelry records", "Open the bullion or jewelry average-price section. Enter total purchase cost, weight and date; select jewelry karat. Save and update the market price to view estimated value and gain/loss. Average cost per gram = total purchase cost ÷ total weight. Jewelry can have different purities. Records can be edited, deleted, printed and exported."], ["9. What-if calculator and TradingView", "What-if converts an entered ounce price into gram prices by karat. Use its investment section for hypothetical price scenarios. TradingView shows XAUUSD online. Scenarios are not guaranteed forecasts."], ["10. Settings and backups", "Change language (Arabic, English or Hindi), font size and light/dark theme. Use the gear menu to export or import a backup. Data is stored in the browser; save a backup before changing devices/browsers or clearing site data. Use clear-all with care. The pre-purchase tips remain a separate guide."]]], "hi": ["उपयोग निर्देश", "विस्तार से जानने के लिए कोई भी शीर्षक खोलें।", "बंद करें", [["1. सोने की कीमत और कैरेट", "ऑनलाइन स्वतः कीमत लें, स्वयं कीमत भरें या पुरानी तारीख चुनकर कीमत प्राप्त करें। जरूरत पर रीफ्रेश करें। सही कैरेट (24, 22, 21 या 18) चुनें। सभी रकम बहरीनी दीनार (BHD) में हैं।"], ["2. दुकान के प्रस्ताव का विश्लेषण", "सोने का वास्तविक वजन ग्राम में (दशमलव सहित) और दुकान की कुल कीमत भरें, फिर विश्लेषण करें। प्रति ग्राम दुकान की कीमत = कुल कीमत ÷ वजन। बाजार मूल्य = प्रति ग्राम बाजार कीमत × वजन। कुल अंतर = दुकान की कीमत − बाजार मूल्य। एक ग्राम से कम वजन के लिए कार्ड का शीर्षक देखें; कुछ कार्ड पूरी वस्तु की कीमत दिखाते हैं।"], ["3. सामान्य और उन्नत दृश्य", "सामान्य दृश्य में प्रत्येक भाग में केवल प्रति ग्राम कीमत और कर के बाद शुद्ध अंतर के कार्ड दिखते हैं। उपलब्ध होने पर छूट के बाद कुल कीमत और बचत प्रति ग्राम कार्ड में होती हैं। उन्नत दृश्य सभी विवरण दिखाता है। दृश्य बदलने से गणना नहीं बदलती; यह छूट के प्रकार से अलग है।"], ["4. अनुमानित कर और शुद्ध अंतर", "इस मॉडल में अनुमानित कर = दुकान की कीमत × 10 ÷ 100। शुद्ध अंतर = दुकान की कुल कीमत − बाजार मूल्य − अनुमानित कर। धनात्मक परिणाम अनुमानित अधिशेष, शून्य बराबरी और ऋणात्मक परिणाम बाजार मूल्य के मुकाबले कमी है, वास्तविक नुकसान का प्रमाण नहीं। कर पूरा न होने पर मेकिंग चार्ज तय नहीं किए जा सकते। बाजार से कम कीमत पर खरीदार की बचत दिखाई जाती है।", "यह एक अनुमानित मॉडल है, कर सहित कीमत से वास्तविक कर निकालने की विधि नहीं। वास्तविक बिल देखें; दुकान की खरीद लागत ज्ञात नहीं है।"], ["5. सामान्य और उन्नत छूट", "सामान्य छूट में प्रति ग्राम अतिरिक्त राशि चुनें (मेकिंग, मार्जिन और कर सहित)। प्रस्तावित ग्राम कीमत = बाजार कीमत + अतिरिक्त राशि। उन्नत छूट में न्यूनतम अतिरिक्त राशि तथा दुकान की कीमत से प्रति ग्राम छूट चुनें। मौजूदा नियम छूट की सीमा तय करते हैं और बाजार से कम प्रस्ताव पर छूट बंद कर सकते हैं।", "अंतिम कीमत = प्रति ग्राम प्रस्तावित कीमत × वजन। मूल प्रस्ताव से बचत = मूल कीमत − अंतिम कीमत। ऋणात्मक बचत का अर्थ अतिरिक्त खर्च है। नए मूल्य से कर फिर निकाला जाता है।"], ["6. उदाहरण", "बाजार कीमत 39.060, वजन 40 ग्राम, मूल प्रस्ताव 2000.000, अतिरिक्त 2.000 प्रति ग्राम। नई कीमत 41.060, कुल 1642.400, बचत 357.600, अनुमानित कर 164.240, बाजार मूल्य 1562.400 और शुद्ध अंतर −84.240 BHD। केवल गणना का उदाहरण।"], ["7. प्रस्ताव सहेजें और तुलना करें", "विश्लेषण के बाद दुकान का नाम और चाहें तो दो फोटो जोड़ें। अनुमति के साथ GPS या स्वयं निर्देशांक दर्ज करें। प्रस्ताव सहेजें। समान वजन और कैरेट की तुलना करें। क्रम बदलें, संपादित करें या हटाएँ। प्रिंट, Excel और PDF उपलब्ध हैं।"], ["8. बुलियन और आभूषण", "मेनू से बुलियन या आभूषण औसत कीमत अनुभाग खोलें। कुल खरीद कीमत, वजन और तारीख भरें; आभूषण के लिए कैरेट चुनें। सहेजें और बाजार कीमत अपडेट करें। औसत खरीद कीमत = कुल लागत ÷ कुल वजन। अलग कैरेट का ध्यान रखें। रिकॉर्ड संपादित, हटाए, प्रिंट और निर्यात किए जा सकते हैं।"], ["9. क्या हो अगर और TradingView", "क्या हो अगर कैलकुलेटर में औंस की कीमत भरकर विभिन्न कैरेट की ग्राम कीमत देखें। निवेश अनुभाग में काल्पनिक मूल्य बदलाव देखें। TradingView इंटरनेट से XAUUSD चार्ट दिखाता है। यह सुनिश्चित भविष्यवाणी नहीं है।"], ["10. सेटिंग और बैकअप", "अरबी, अंग्रेजी या हिंदी, फ़ॉन्ट आकार और लाइट/डार्क थीम चुनें। गियर मेनू से बैकअप निर्यात या आयात करें। डेटा ब्राउज़र में रहता है; डिवाइस या ब्राउज़र बदलने या साइट डेटा मिटाने से पहले बैकअप रखें। सभी डेटा मिटाने में सावधानी रखें। खरीद से पहले के सुझाव अलग हैं।"]]]};
+const usageGuideContent = {"ar": ["تعليمات الاستخدام", "دليل الحاسبة خطوة بخطوة. افتح أي عنوان لقراءة التفاصيل.", "إغلاق", [["١. جلب سعر الذهب والعيار", "اختر تلقائي لجلب أسعار الإنترنت، أو يدوي لإدخال سعر الغرام بنفسك، أو تاريخي لاختيار تاريخ وجلب سعره. اضغط تحديث الأسعار عند الحاجة. اختر عيار القطعة (24 أو 22 أو 21 أو 18) وتأكد أن السعر والعيار متطابقان. جميع المبالغ بالدينار البحريني."], ["٢. تحليل السعر المعروض", "أدخل وزن الذهب الفعلي بالغرام (بما فيه الكسور)، ثم السعر الكلي المعروض من المحل، واضغط تحليل السعر المعروض. سعر غرام المحل = السعر الكلي ÷ الوزن. قيمة الذهب بسعر السوق = سعر غرام السوق × الوزن. الزيادة الإجمالية = سعر المحل الكلي − قيمة الذهب بسعر السوق. للقطع الأقل من غرام، انتبه إلى أن بعض البطاقات تعرض قيمة القطعة كاملة؛ اقرأ عنوان البطاقة."], ["٣. الوضع العادي والمتقدم", "الوضع العادي يعرض فقط بطاقتي سعر الغرام وصافي الفرق بعد الضريبة في كل قسم. السعر النهائي بعد الخصم والتوفير من العرض الأصلي يظهران ضمن بطاقة سعر الغرام عند توفر الحساب. الوضع المتقدم يعيد إظهار كل البطاقات التفصيلية، بما فيها قيمة الذهب والضريبة والمصنعية والسعر النهائي. تغيير وضع العرض لا يغير الحسابات. وضع العرض مستقل عن نوع الخصم."], ["٤. الضريبة والمصنعية وصافي الفرق", "الضريبة التقديرية حسب نموذج الموقع = سعر المحل × 10 ÷ 100، لكل غرام وللقطعة كاملة. صافي الفرق = سعر المحل الكلي − قيمة الذهب بسعر السوق − الضريبة التقديرية. إذا كان موجباً، فهو فائض تقديري للمصنعية وفائدة المحل؛ إذا كان صفراً، فالسعر يغطي قيمة الذهب والضريبة المحسوبة؛ وإذا كان سالباً، فهو نقص مقارنة بقيمة السوق بعد الضريبة، وليس دليلاً على خسارة المحل الفعلية. عند عدم تغطية الضريبة، تعرض المصنعية بأنها غير قابلة للتحديد. إذا كان السعر أقل من السوق، يظهر مقدار التوفير مقابل سعر السوق.", "هذه ضريبة افتراضية وفق معادلة الموقع، لا استخراج للضريبة من سعر شامل لها ولا إثبات لضريبة الفاتورة. اطلب فاتورة توضح الضريبة والمصنعية، فتكلفة شراء المحل غير معروفة."], ["٥. خيارات الخصم والتفاوض"], ["٦. مثال عملي", "سعر السوق 39.060، الوزن 40 غراماً، العرض 2000.000، والإضافة 2.000 للغرام. السعر المقترح 41.060 للغرام، والإجمالي 1642.400، والتوفير من العرض 357.600. الضريبة التقديرية 164.240، وقيمة الذهب 1562.400، وصافي الفرق −84.240 د.ب. هذا مثال حسابي وليس توصية بالشراء."], ["٧. حفظ عروض المحلات والمقارنة", "بعد التحليل، أدخل اسم المحل، وأرفق حتى صورتين للقطعة أو الفاتورة إن أردت. يمكنك إضافة الموقع عبر GPS بإذنك أو إدخال الإحداثيات يدوياً. اضغط حفظ العرض في الجدول. قارن العروض للوزن والعيار نفسيهما، واستعمل الترتيب وتعديل أو حذف العروض عند الحاجة. يمكنك طباعة التحليل أو تصديره Excel أو مشاركته PDF."], ["٨. السبائك والملبوس", "من القائمة الجانبية اختر المتوسط السعري للسبائك أو الملبوس. أدخل سعر الشراء الإجمالي والوزن والتاريخ، وحدد العيار للملبوس. احفظ العملية ثم حدّث سعر السوق لعرض القيمة التقديرية والربح أو الخسارة. متوسط سعر الغرام = إجمالي تكلفة الشراء ÷ إجمالي الوزن. في الملبوس قد تختلف العيارات؛ تحقق من العيار وسعره. السجل قابل للتعديل والحذف والطباعة والتصدير."], ["٩. حاسبة لو وTradingView", "زر لو يحول سعر الأونصة الذي تدخله إلى أسعار الغرام للعيارات المختلفة، ويمكنك استخدام قسم الاستثمار لتجربة سيناريوهات تغير السعر. TradingView يعرض الرسم البياني العالمي XAUUSD؛ يحتاج إلى الإنترنت. السيناريوهات افتراضية وليست توقعات مضمونة."], ["١٠. إعدادات الموقع والنسخ الاحتياطي", "يمكنك تغيير اللغة بين العربية والإنجليزية والهندية، وحجم الخط والوضع الليلي والنهاري. استخدم زر الترس لإدارة البيانات وتصدير نسخة احتياطية واستيرادها. تحفظ البيانات في المتصفح؛ احتفظ بنسخة قبل تغيير الجهاز أو المتصفح أو مسح بيانات الموقع. خيار مسح جميع البيانات يستلزم الانتباه. تعليمات مهمة قبل الشراء تبقى منفصلة عن هذا الدليل."]]], "en": ["Usage guide", "Open a section for step-by-step instructions.", "Close", [["1. Gold price and purity", "Use automatic internet prices, enter a manual price, or select a historical date and fetch its price. Refresh when needed. Select the matching karat (24, 22, 21 or 18). Amounts are in Bahraini dinars (BHD)."], ["2. Analyze a quote", "Enter the actual gold weight in grams, including fractions, and the shop’s total quoted price. Select Analyze. Shop price per gram = quoted total ÷ weight; market gold value = market price per gram × weight; gross difference = quoted total − market value. For items below one gram, check the card title: some cards display the whole item price."], ["3. Normal and advanced display", "Normal mode shows only the gram-price and net-after-tax cards in each section. The final discounted price and savings are included in the gram-price card when available. Advanced mode shows all detailed cards. Display mode does not change calculations and is separate from discount type."], ["4. Estimated tax, making charges and net difference", "Estimated tax under this model = shop price × 10 ÷ 100, per gram or total. Net difference = total shop price − market gold value − estimated tax. Positive means an estimated surplus, zero means gold value and modeled tax are covered, and negative means a shortfall against market value, not proof of actual loss. Making charges cannot be determined when the markup does not cover estimated tax. A below-market price shows the buyer’s market-price savings.", "This is an assumed tax model, not extraction of tax from a tax-inclusive price or confirmation of invoice tax. Check the actual invoice; the shop’s purchase cost is unknown."], ["5. Discount and negotiation options"], ["6. Worked example", "Market price 39.060, weight 40 g, original quote 2000.000, addition 2.000 per gram. Target price 41.060/g, total 1642.400, original-offer savings 357.600, estimated tax 164.240, market value 1562.400 and net difference −84.240 BHD. Illustrative only."], ["7. Save and compare offers", "After analysis, enter the shop name, attach up to two item or invoice photos if desired, and optionally use GPS with permission or manual coordinates. Save the offer; compare matching weights and karats. Sort, edit or delete saved offers. Print, export Excel or share PDF."], ["8. Bullion and jewelry records", "Open the bullion or jewelry average-price section. Enter total purchase cost, weight and date; select jewelry karat. Save and update the market price to view estimated value and gain/loss. Average cost per gram = total purchase cost ÷ total weight. Jewelry can have different purities. Records can be edited, deleted, printed and exported."], ["9. What-if calculator and TradingView", "What-if converts an entered ounce price into gram prices by karat. Use its investment section for hypothetical price scenarios. TradingView shows XAUUSD online. Scenarios are not guaranteed forecasts."], ["10. Settings and backups", "Change language (Arabic, English or Hindi), font size and light/dark theme. Use the gear menu to export or import a backup. Data is stored in the browser; save a backup before changing devices/browsers or clearing site data. Use clear-all with care. The pre-purchase tips remain a separate guide."]]], "hi": ["उपयोग निर्देश", "विस्तार से जानने के लिए कोई भी शीर्षक खोलें।", "बंद करें", [["1. सोने की कीमत और कैरेट", "ऑनलाइन स्वतः कीमत लें, स्वयं कीमत भरें या पुरानी तारीख चुनकर कीमत प्राप्त करें। जरूरत पर रीफ्रेश करें। सही कैरेट (24, 22, 21 या 18) चुनें। सभी रकम बहरीनी दीनार (BHD) में हैं।"], ["2. दुकान के प्रस्ताव का विश्लेषण", "सोने का वास्तविक वजन ग्राम में (दशमलव सहित) और दुकान की कुल कीमत भरें, फिर विश्लेषण करें। प्रति ग्राम दुकान की कीमत = कुल कीमत ÷ वजन। बाजार मूल्य = प्रति ग्राम बाजार कीमत × वजन। कुल अंतर = दुकान की कीमत − बाजार मूल्य। एक ग्राम से कम वजन के लिए कार्ड का शीर्षक देखें; कुछ कार्ड पूरी वस्तु की कीमत दिखाते हैं।"], ["3. सामान्य और उन्नत दृश्य", "सामान्य दृश्य में प्रत्येक भाग में केवल प्रति ग्राम कीमत और कर के बाद शुद्ध अंतर के कार्ड दिखते हैं। उपलब्ध होने पर छूट के बाद कुल कीमत और बचत प्रति ग्राम कार्ड में होती हैं। उन्नत दृश्य सभी विवरण दिखाता है। दृश्य बदलने से गणना नहीं बदलती; यह छूट के प्रकार से अलग है।"], ["4. अनुमानित कर और शुद्ध अंतर", "इस मॉडल में अनुमानित कर = दुकान की कीमत × 10 ÷ 100। शुद्ध अंतर = दुकान की कुल कीमत − बाजार मूल्य − अनुमानित कर। धनात्मक परिणाम अनुमानित अधिशेष, शून्य बराबरी और ऋणात्मक परिणाम बाजार मूल्य के मुकाबले कमी है, वास्तविक नुकसान का प्रमाण नहीं। कर पूरा न होने पर मेकिंग चार्ज तय नहीं किए जा सकते। बाजार से कम कीमत पर खरीदार की बचत दिखाई जाती है।", "यह एक अनुमानित मॉडल है, कर सहित कीमत से वास्तविक कर निकालने की विधि नहीं। वास्तविक बिल देखें; दुकान की खरीद लागत ज्ञात नहीं है।"], ["5. छूट और बातचीत के विकल्प"], ["6. उदाहरण", "बाजार कीमत 39.060, वजन 40 ग्राम, मूल प्रस्ताव 2000.000, अतिरिक्त 2.000 प्रति ग्राम। नई कीमत 41.060, कुल 1642.400, बचत 357.600, अनुमानित कर 164.240, बाजार मूल्य 1562.400 और शुद्ध अंतर −84.240 BHD। केवल गणना का उदाहरण।"], ["7. प्रस्ताव सहेजें और तुलना करें", "विश्लेषण के बाद दुकान का नाम और चाहें तो दो फोटो जोड़ें। अनुमति के साथ GPS या स्वयं निर्देशांक दर्ज करें। प्रस्ताव सहेजें। समान वजन और कैरेट की तुलना करें। क्रम बदलें, संपादित करें या हटाएँ। प्रिंट, Excel और PDF उपलब्ध हैं।"], ["8. बुलियन और आभूषण", "मेनू से बुलियन या आभूषण औसत कीमत अनुभाग खोलें। कुल खरीद कीमत, वजन और तारीख भरें; आभूषण के लिए कैरेट चुनें। सहेजें और बाजार कीमत अपडेट करें। औसत खरीद कीमत = कुल लागत ÷ कुल वजन। अलग कैरेट का ध्यान रखें। रिकॉर्ड संपादित, हटाए, प्रिंट और निर्यात किए जा सकते हैं।"], ["9. क्या हो अगर और TradingView", "क्या हो अगर कैलकुलेटर में औंस की कीमत भरकर विभिन्न कैरेट की ग्राम कीमत देखें। निवेश अनुभाग में काल्पनिक मूल्य बदलाव देखें। TradingView इंटरनेट से XAUUSD चार्ट दिखाता है। यह सुनिश्चित भविष्यवाणी नहीं है।"], ["10. सेटिंग और बैकअप", "अरबी, अंग्रेजी या हिंदी, फ़ॉन्ट आकार और लाइट/डार्क थीम चुनें। गियर मेनू से बैकअप निर्यात या आयात करें। डेटा ब्राउज़र में रहता है; डिवाइस या ब्राउज़र बदलने या साइट डेटा मिटाने से पहले बैकअप रखें। सभी डेटा मिटाने में सावधानी रखें। खरीद से पहले के सुझाव अलग हैं।"]]]};
 usageGuideContent.ar[3].push(['١١. أدوات الهاتف والبدء من جديد','في الهاتف اضغط زر الأدوات أعلى الصفحة لإظهار الإعدادات والحاسبات؛ يطوى تلقائياً عند اختيار أداة أو لمس الصفحة. تبدأ هذه النسخة بسجلات فارغة وإدخال يدوي للسعر، دون أسعار افتراضية. اختر تلقائي لجلب السعر الحقيقي. تحفظ البيانات التي تدخلها في هذه النسخة بعد ذلك. يمكنك استيراد نسخة احتياطية من إصدار سابق إذا رغبت.']);
 usageGuideContent.en[3].push(['11. Mobile tools and clean start','Tap Tools in the compact phone header to access settings and calculators. This version starts with empty records and manual pricing, without sample prices. Select automatic pricing to fetch live prices. New entries are saved; previous backups can be imported.']);
 usageGuideContent.hi[3].push(['11. मोबाइल टूल्स और नई शुरुआत','मोबाइल में टूल्स बटन से सेटिंग और कैलकुलेटर खोलें। इस संस्करण में रिकॉर्ड खाली हैं और कीमत स्वयं भरें; स्वतः कीमत चुनकर लाइव मूल्य लें। नई जानकारी सहेजी जाती है; पुराना बैकअप आयात कर सकते हैं।']);
+const negotiationGuide = {ar:['المظهر وسعر التفاوض','المظهر يتبع إعدادات الجهاز تلقائياً. زر المظهر ينتقل بين حسب النظام، النهاري والليلي. السعر النهائي بعد الخصم داخل المربع البارز هو السعر المقترح للتفاوض للقطعة كاملة وليس سعر الغرام.'],en:['Appearance and negotiation price','Appearance follows your device by default. The theme button cycles system, light and dark. The highlighted final discounted price is the proposed negotiation price for the entire item, not one gram.'],hi:['थीम और बातचीत की कीमत','थीम डिफ़ॉल्ट रूप से डिवाइस का अनुसरण करती है। बटन सिस्टम, दिन और रात के रूप बदलता है। प्रमुख अंतिम कीमत पूरी वस्तु के लिए बातचीत की प्रस्तावित कीमत है, प्रति ग्राम नहीं।']};
+Object.keys(negotiationGuide).forEach(lang=>usageGuideContent[lang][3].push(negotiationGuide[lang]));
 let usageGuidePreviousFocus = null;
 function renderUsageGuide() {
     const [title,intro,close,originalSections] = usageGuideContent[goldData.currentLang] || usageGuideContent.ar;
     const tt=taxUI();const sections=originalSections.map((row,i)=>i===3?[row[0],tt.hint+' '+taxDescription()+'. '+tt.breakHint+' '+tt.net+' = '+tt.gross+' − '+tt.tax+'.']:row);
-    sections.push([tt.settings,tt.hint,tt.estimate,tt.inclusive],[tt.breakTitle,tt.breakHint,tt.breakGram+' = '+tt.market+' ÷ (1 − tax fraction).'],[tt.net,tt.chart,tt.buyer,tt.hint]);
+    sections[4]=[({ar:'٥. خيارات الخصم والتفاوض',en:'5. Discount and negotiation options',hi:'5. छूट और बातचीत के विकल्प'})[goldData.currentLang], discountLabels().normalInfo, discountLabels().breakInfo, discountLabels().halfInfo, discountLabels().capped, discountLabels().noProfit];
+    sections.push([mkText().toggle,mkText().guide,mkText().normal,mkText().break,mkText().half]);
+    sections.push([tt.settings,tt.hint,tt.estimate,tt.inclusive],[tt.breakTitle,tt.breakHint,tt.breakGram+' = ('+tt.market+' + '+mkText().fixed+' (if known)) ÷ (1 − tax fraction).'],[tt.net,tt.chart,tt.buyer,tt.hint]);
     document.getElementById('usageGuideBtnText').textContent = title;
     document.getElementById('usageGuideTitle').textContent = '📘 ' + title;
     document.getElementById('usageGuideIntro').textContent = intro;
@@ -2071,7 +2155,7 @@ function generateAnalysisComparisonHTML() {
 
     let html = `<div class="header-print">
         <h1>📊 تحليل مقارنة عرض المحل</h1>
-        <p>مقارنة السعر قبل وبعد الخصم مع صافي الفرق بعد الضريبة</p>
+        <p>مقارنة السعر قبل وبعد الخصم مع صافي الفرق بعد الضريبة والمصنعية إن عُرفت</p>
         <p>${getFormattedDateTime()}</p>
     </div>`;
 
@@ -2115,22 +2199,23 @@ function generateAnalysisComparisonHTML() {
     }
     html += `</tbody></table>`;
 
-    html += `<h3 style="color:#aa8c2c; border-bottom:2px solid #d4af37; padding-bottom:5px; margin-top:20px;">💰 صافي الفرق بعد الضريبة (قبل وبعد)</h3>`;
+    html += `<h3 style="color:#aa8c2c; border-bottom:2px solid #d4af37; padding-bottom:5px; margin-top:20px;">💰 صافي الفرق بعد الضريبة والمصنعية إن عُرفت (قبل وبعد)</h3>`;
     html += `<div class="summary-grid">
         <div class="summary-box">
-            <h4>صافي الفرق قبل الخصم وبعد الضريبة</h4>
+            <h4>${beforeTax.knownMaking?mkText().net:"صافي الفرق قبل الخصم وبعد الضريبة"}</h4>
             <div class="val" style="color:${totalShopProfit < 0 ? '#c62828' : '#2e7d32'};">${totalShopProfit >= 0 ? '+' : ''}${totalShopProfit.toFixed(3)} ${currency}</div>
         </div>
         <div class="summary-box">
-            <h4>صافي الفرق بعد الخصم والضريبة</h4>
+            <h4>${afterTax.knownMaking?mkText().after:"صافي الفرق بعد الخصم والضريبة"}</h4>
             <div class="val" style="color:${totalShopProfitAfter < 0 ? '#c62828' : '#2e7d32'};">${totalShopProfitAfter >= 0 ? '+' : ''}${totalShopProfitAfter.toFixed(3)} ${currency}</div>
         </div>
     </div>`;
 
-    html += `<table><thead><tr><th>${taxDescription()}</th><th>قبل الخصم</th><th>بعد الخصم</th></tr></thead><tbody>${[['الزيادة قبل الضريبة',beforeTax.grossTotal,afterTax.grossTotal],['الضريبة لكل غرام',beforeTax.taxPerGram,afterTax.taxPerGram],['إجمالي الضريبة',beforeTax.taxTotal,afterTax.taxTotal],['المصنعية والفائدة التقديرية',beforeTax.makingTotal,afterTax.makingTotal],['صافي الفرق لكل غرام',beforeTax.netPerGram,afterTax.netPerGram]].map(([k,a,b])=>`<tr><td>${k}</td><td>${quoteNumber(a)}</td><td>${quoteNumber(b)}</td></tr>`).join('')}</tbody></table><p>${quoteStatus(totalShopProfit)} / ${quoteStatus(totalShopProfitAfter)}</p><p>${discount.calculated?'':taxUI().noDiscount}</p><p>${taxUI().hint}</p>`;
+    html += `<table><thead><tr><th>${taxDescription()}</th><th>قبل الخصم</th><th>بعد الخصم</th></tr></thead><tbody>${[['الزيادة قبل الضريبة',beforeTax.grossTotal,afterTax.grossTotal],['الضريبة لكل غرام',beforeTax.taxPerGram,afterTax.taxPerGram],['إجمالي الضريبة',beforeTax.taxTotal,afterTax.taxTotal],...(beforeTax.knownMaking?[['المصنعية الثابتة لكل غرام',beforeTax.fixedMakingPerGram,afterTax.fixedMakingPerGram],['إجمالي المصنعية الثابتة',beforeTax.fixedMakingTotal,afterTax.fixedMakingTotal],['صافي فائدة المحل',beforeTax.netTotal,afterTax.netTotal]]:[['المصنعية والفائدة التقديرية',beforeTax.makingTotal,afterTax.makingTotal]]),['صافي الفرق لكل غرام',beforeTax.netPerGram,afterTax.netPerGram]].map(([k,a,b])=>`<tr><td>${k}</td><td>${quoteNumber(a)}</td><td>${quoteNumber(b)}</td></tr>`).join('')}</tbody></table><p>${quoteStatus(totalShopProfit)} / ${quoteStatus(totalShopProfitAfter)}</p><p>${discount.calculated?'':taxUI().noDiscount}</p><p>${taxUI().hint}</p>`;
     return html;
 }
 function printAnalysisInCurrentPage() {
+    if(!makingReady()){alert(mkText().invalid);return;}
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
     const marketPrice = parseFloat(document.getElementById('marketPriceDisplay').value) || 0;
     const totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
@@ -2166,6 +2251,7 @@ function printAnalysisInCurrentPage() {
     }
 }
 function shareAnalysisAsPDF() {
+    if(!makingReady()){alert(mkText().invalid);return;}
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
     const marketPrice = parseFloat(document.getElementById('marketPriceDisplay').value) || 0;
     const totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
@@ -2269,14 +2355,14 @@ function exportComparisonToExcel() {
     xlSet(ws, 2, 0, "✨ MUHARRAQI ✨", XL.brand);
     xlMerge(merges, 2, 0, 2, COLS - 1); xlFillEmpty(ws, 2, COLS, XL.brand);
 
-    const headers = ["#", "المحل", "الوزن (غ)", "السعر الإجمالي", "سعر غرام المحل", "صافي الفرق/غرام", "الموقع (GPS)", "الحالة", "سعر السوق عند الحفظ", "إجمالي الضريبة", "صافي الفرق الكلي", "المصنعية والفائدة التقديرية", "إعداد الضريبة"];
+    const headers = ["#", "المحل", "الوزن (غ)", "السعر الإجمالي", "سعر غرام المحل", "صافي الفرق/غرام (بعد المصنعية إن عُرفت)", "الموقع (GPS)", "الحالة", "سعر السوق عند الحفظ", "إجمالي الضريبة", "صافي الفرق الكلي (بعد المصنعية إن عُرفت)", "المصنعية والفائدة معاً (غير معلومة)", "إعداد الضريبة والمصنعية الثابتة"];
     headers.forEach((h, i) => xlSet(ws, 3, i, h, XL.header));
 
     let r = 4;
     goldData.savedShops.forEach((shop, i) => {
         const d=savedQuote(shop); const net=d?.netTotal;
         const statusStyle = !d||Math.abs(net)<0.0005 ? XL.data : net>0 ? XL.dataProfit : XL.dataLoss;
-        const statusText = d?quoteStatus(net):'—';
+        const statusText = d?quoteStatus(net,d.knownMaking):'—';
         const loc = shop.gps ? `${shop.gps.lat.toFixed(5)}, ${shop.gps.lng.toFixed(5)}` : "—";
 
         xlSet(ws, r, 0, i + 1, XL.data);
@@ -2291,7 +2377,7 @@ function exportComparisonToExcel() {
         xlSet(ws,r,9,d?+d.taxTotal.toFixed(3):'—',XL.data);
         xlSet(ws,r,10,d?+d.netTotal.toFixed(3):'—',statusStyle);
         xlSet(ws,r,11,d?.makingTotal!=null?+d.makingTotal.toFixed(3):'—',XL.data);
-        xlSet(ws,r,12,taxDescription(),XL.data);
+        xlSet(ws,r,12,taxDescription()+ (d?.knownMaking?` | ${mkText().fixed}: ${quoteNumber(d.fixedMakingPerGram)} | ${mkText().total}: ${quoteNumber(d.fixedMakingTotal)}`:` | ${mkText().unknown}`),XL.data);
         r++;
     });
 
@@ -2299,7 +2385,8 @@ function exportComparisonToExcel() {
     const totalPrice  = goldData.savedShops.reduce((s, x) => s + x.totalPrice, 0);
     const valid=goldData.savedShops.map(savedQuote).filter(Boolean); const allValid=valid.length===goldData.savedShops.length;
     const netSum=valid.reduce((a,d)=>a+d.netTotal,0), taxSum=valid.reduce((a,d)=>a+d.taxTotal,0);
-    const avgProfit = allValid && totalWeight>0 ? netSum/totalWeight : null;
+    const sameBasis=valid.every(d=>d.knownMaking===valid[0]?.knownMaking);
+    const avgProfit = allValid && sameBasis && totalWeight>0 ? netSum/totalWeight : null;
     xlSet(ws, r, 0, "الإجمالي", XL.totalLabel);
     xlSet(ws, r, 1, "", XL.totalLabel);
     xlSet(ws, r, 2, parseFloat(totalWeight.toFixed(2)), XL.totalValue);
@@ -2308,7 +2395,7 @@ function exportComparisonToExcel() {
     xlSet(ws, r, 5, avgProfit===null?"—":+avgProfit.toFixed(3), XL.totalValue);
     xlSet(ws, r, 6, "", XL.totalLabel);
     xlSet(ws, r, 7, "", XL.totalLabel);
-    xlSet(ws,r,9,allValid?+taxSum.toFixed(3):"—",XL.totalValue);xlSet(ws,r,10,allValid?+netSum.toFixed(3):"—",XL.totalValue);xlSet(ws,r,12,taxDescription(),XL.data);
+    xlSet(ws,r,9,allValid?+taxSum.toFixed(3):"—",XL.totalValue);xlSet(ws,r,10,allValid&&sameBasis?+netSum.toFixed(3):"—",XL.totalValue);xlSet(ws,r,12,taxDescription(),XL.data);
     xlMerge(merges, r, 0, r, 1);
 
     xlFinalizeSheet(ws, r, COLS, merges,
@@ -2331,7 +2418,7 @@ function exportComparisonToExcel() {
         ["عدد المحلات", goldData.savedShops.length, "عرض تم حفظه", "🟢", bestShop ? bestShop.name : "—"],
         ["إجمالي الوزن", parseFloat(totalWeight.toFixed(2)), "غرام", "🟡", ""],
         ["إجمالي السعر", parseFloat(totalPrice.toFixed(2)), currency, "🔵", ""],
-        ["متوسط صافي الفرق بعد الضريبة", avgProfit===null?"—":+avgProfit.toFixed(3), currency + "/غرام", "🟣", ""]
+        ["متوسط صافي الفرق (وفق أساس حساب موحد)", avgProfit===null?"—":+avgProfit.toFixed(3), currency + "/غرام", "🟣", ""]
     ];
     rows2.forEach((row, i) => row.forEach((v, c) => {
         const st = c === 1 ? XL.statGreen : (c === 3 ? XL.statPurple : (c === 4 ? XL.statAmber : XL.data));
@@ -2376,10 +2463,12 @@ function exportShopRowToExcel(shopId) {
         ["إعداد الضريبة",taxDescription(),XL.data],
         ["الضريبة لكل غرام",d?+d.taxPerGram.toFixed(3):"—",XL.data],
         ["إجمالي الضريبة",d?+d.taxTotal.toFixed(3):"—",XL.data],
-        ["صافي الفرق لكل غرام",d?+d.netPerGram.toFixed(3):"—",statusStyle],
-        ["صافي الفرق الكلي",d?+d.netTotal.toFixed(3):"—",statusStyle],
-        ["المصنعية والفائدة التقديرية",d?.makingTotal!=null?+d.makingTotal.toFixed(3):"—",XL.data],
-        ["الحالة",d?quoteStatus(d.netTotal):"—",statusStyle],
+        ["صافي الفرق لكل غرام (بعد المصنعية إن عُرفت)",d?+d.netPerGram.toFixed(3):"—",statusStyle],
+        ["صافي الفرق الكلي (بعد المصنعية إن عُرفت)",d?+d.netTotal.toFixed(3):"—",statusStyle],
+        ["المصنعية والفائدة معاً (غير معلومة)",d?.makingTotal!=null?+d.makingTotal.toFixed(3):"—",XL.data],
+        ["المصنعية الثابتة لكل غرام",d?.fixedMakingPerGram??"—",XL.data],
+        ["إجمالي المصنعية الثابتة",d?.fixedMakingTotal??"—",XL.data],
+        ["الحالة",d?quoteStatus(d.netTotal,d.knownMaking):"—",statusStyle],
         ["العملة", currency, XL.data],
         ["الموقع (GPS)", shop.gps ? `${shop.gps.lat.toFixed(5)}, ${shop.gps.lng.toFixed(5)}` : "—", XL.data]
     ];
@@ -2400,6 +2489,7 @@ function exportShopRowToExcel(shopId) {
 }
 
 function exportAnalysisToExcel() {
+    if(!makingReady()){alert(mkText().invalid);return;}
     const marketPrice    = parseFloat(document.getElementById("marketPriceDisplay").value) || 0;
     const weight         = parseFloat(document.getElementById("totalWeight").value) || 0;
     const shopTotalPrice = parseFloat(document.getElementById("totalPrice").value) || 0;
@@ -2474,18 +2564,18 @@ function exportAnalysisToExcel() {
     r++;
 
     r++;
-    xlSet(ws, r, 0, "💰 صافي الفرق بعد الضريبة (قبل وبعد)", XL.sectionLabel);
+    xlSet(ws, r, 0, "💰 صافي الفرق بعد الضريبة والمصنعية إن عُرفت (قبل وبعد)", XL.sectionLabel);
     xlMerge(merges, r, 0, r, COLS - 1); xlFillEmpty(ws, r, COLS, XL.sectionLabel);
     r++;
     xlSet(ws, r, 0, "البند", XL.header);
     xlSet(ws, r, 1, "قبل الخصم", XL.headerInput);
     xlSet(ws, r, 2, "بعد الخصم", XL.headerConvert);
     r++;
-    xlSet(ws, r, 0, "صافي الفرق بعد الضريبة", XL.sectionLabel);
+    xlSet(ws, r, 0, beforeTax.knownMaking?mkText().net:"صافي الفرق بعد الضريبة", XL.sectionLabel);
     xlSet(ws, r, 1, parseFloat(totalShopProfit.toFixed(3)), totalShopProfit >= 0 ? XL.dataProfit : XL.dataLoss);
     xlSet(ws, r, 2, parseFloat(totalShopProfitAfter.toFixed(3)), totalShopProfitAfter >= 0 ? XL.dataProfit : XL.dataLoss);
 
-    for(const [k,a,b] of [['الزيادة قبل الضريبة',beforeTax.grossTotal,afterTax.grossTotal],['الضريبة لكل غرام',beforeTax.taxPerGram,afterTax.taxPerGram],['إجمالي الضريبة',beforeTax.taxTotal,afterTax.taxTotal],['المصنعية والفائدة التقديرية',beforeTax.makingTotal,afterTax.makingTotal],['صافي الفرق لكل غرام',beforeTax.netPerGram,afterTax.netPerGram],['الحالة',quoteStatus(totalShopProfit),quoteStatus(totalShopProfitAfter)],['إعداد الضريبة',taxDescription(),taxDescription()],['ملاحظة',taxUI().hint,discount.calculated?'':taxUI().noDiscount]]){r++;xlSet(ws,r,0,k,XL.sectionLabel);xlSet(ws,r,1,typeof a==='number'?+a.toFixed(3):a??'—',XL.data);xlSet(ws,r,2,typeof b==='number'?+b.toFixed(3):b??'—',XL.data);}
+    for(const [k,a,b] of [['الزيادة قبل الضريبة',beforeTax.grossTotal,afterTax.grossTotal],['الضريبة لكل غرام',beforeTax.taxPerGram,afterTax.taxPerGram],['إجمالي الضريبة',beforeTax.taxTotal,afterTax.taxTotal],...(beforeTax.knownMaking?[['المصنعية الثابتة لكل غرام',beforeTax.fixedMakingPerGram,afterTax.fixedMakingPerGram],['إجمالي المصنعية الثابتة',beforeTax.fixedMakingTotal,afterTax.fixedMakingTotal],['صافي فائدة المحل',beforeTax.netTotal,afterTax.netTotal]]:[['المصنعية والفائدة التقديرية',beforeTax.makingTotal,afterTax.makingTotal]]),['صافي الفرق لكل غرام',beforeTax.netPerGram,afterTax.netPerGram],['الحالة',quoteStatus(totalShopProfit),quoteStatus(totalShopProfitAfter)],['إعداد الضريبة',taxDescription(),taxDescription()],['ملاحظة',taxUI().hint,discount.calculated?'':taxUI().noDiscount]]){r++;xlSet(ws,r,0,k,XL.sectionLabel);xlSet(ws,r,1,typeof a==='number'?+a.toFixed(3):a??'—',XL.data);xlSet(ws,r,2,typeof b==='number'?+b.toFixed(3):b??'—',XL.data);}
     xlFinalizeSheet(ws, r, COLS, merges,
         [{ wch: 30 }, { wch: 22 }, { wch: 22 }],
         [{ hpt: 30 }, { hpt: 22 }, { hpt: 18 }]
@@ -2927,7 +3017,7 @@ const translations = {
         whatIfInvTitle: "💰 निवेश कैलकुलेटर", whatIfInvHint: "गिरावट कीमत पर खरीदें और बढ़त कीमत पर बेचें। अनुमानित लाभ देखने के लिए राशि दर्ज करें", whatIfInvPlaceholder: "निवेश राशि", whatIfInvInvested: "निवेशित राशि", whatIfInvGrams: "मात्रा (24K)", whatIfInvAfter: "बढ़त पर मूल्य", whatIfInvProfit: "अनुमानित लाभ", whatIfInvEnterAmount: "निवेश राशि दर्ज करें", whatIfInvNeedPair: "गिरावट और बढ़त कीमत दर्ज करें (1 और 2 या 3 और 4)", whatIfInvChain: "पूरी राशि दूसरे सौदे में दोबारा निवेश", whatIfInvTrades: "सौदे", whatIfInvAfterAll: "अंतिम मूल्य", whatIfInvProfitAll: "कुल अनुमानित लाभ", whatIfInvNote: "⚠️ वैश्विक औंस मूल्य पर मोटा अनुमान, मेकिंग और दुकान के खरीद/बिक्री अंतर के बिना।"
     }
 };
-let goldData = { currentLang: 'ar', fontSize: 1.2, fontBold: false, fontControlsVersion: 1, theme: 'light', mode: 'normal', taxRate: 10, taxMethod: 'estimate', savedShops: [] };
+let goldData = { currentLang: 'ar', fontSize: 1.2, fontBold: false, fontControlsVersion: 1, theme: 'light', themePreference: 'system', mode: 'normal', taxRate: 10, taxMethod: 'estimate', savedShops: [] };
 let bullionTransactions = [];
 let jewelryTransactions = [];
 let attachedImages = { 1: null, 2: null };
@@ -3052,7 +3142,34 @@ function updateSelectedPrice() { const source = document.querySelector('input[na
 function updateBullionMarketPriceField() { const source = document.querySelector('input[name="bullionPriceSource"]:checked').value; const field = document.getElementById('bullion-market-price'); if (source === 'auto') { field.value = livePrices[24] || ''; field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } else if (source === 'manual') { field.readOnly = false; field.style.backgroundColor = 'var(--bg-card)'; if (bullionManualPrice) field.value = bullionManualPrice; } else if (source === 'historical') { if (bullionHistoricalPrice) field.value = bullionHistoricalPrice.toFixed(3); field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } calculateBullionMetrics(); }
 function updateJewelryMarketPriceField() { const source = document.querySelector('input[name="jewelryPriceSource"]:checked').value; const field = document.getElementById('jewelry-market-price'); if (source === 'auto') { field.value = livePrices[24] || ''; field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } else if (source === 'manual') { field.readOnly = false; field.style.backgroundColor = 'var(--bg-card)'; if (jewelryManualPrice) field.value = jewelryManualPrice; } else if (source === 'historical') { if (jewelryHistoricalPrice) field.value = jewelryHistoricalPrice.toFixed(3); field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } calculateJewelryMetrics(); }
 function selectJewelryCarat(carat, element) { document.querySelectorAll('#jewelryCaratSelector .carat-option').forEach(el => el.classList.remove('active')); element.classList.add('active'); document.getElementById('jewelry-selected-carat').value = carat; calculateJewelryMetrics(); }
-function syncWeight() { const weightVal = document.getElementById('totalWeight').value; const unit = goldData.currentLang === 'ar' ? "غرام" : (goldData.currentLang === 'en' ? "Grams" : "ग्राम"); document.getElementById('adoptedWeightDisplayNormal').value = weightVal ? weightVal + " " + unit : ""; document.getElementById('adoptedWeightDisplayAdvanced').value = weightVal ? weightVal + " " + unit : ""; lastTotalWeight = parseFloat(weightVal) || 0; }
+function syncWeight() { renderMakingControls(); const weightVal = document.getElementById('totalWeight').value; const unit = goldData.currentLang === 'ar' ? "غرام" : (goldData.currentLang === 'en' ? "Grams" : "ग्राम"); document.getElementById('adoptedWeightDisplayNormal').value = weightVal ? weightVal + " " + unit : ""; document.getElementById('adoptedWeightDisplayAdvanced').value = weightVal ? weightVal + " " + unit : ""; lastTotalWeight = parseFloat(weightVal) || 0; }
+function renderSimpleShopResult(targetId, data, weight, after = false) {
+    const lang = goldData.currentLang;
+    const currency = lang === 'ar' ? 'د.ب' : 'BHD';
+    const labels = {
+        ar: { question: 'المحل', after: 'بعد الخصم', states: ['ربحان','خسران','تعادل'], perGram: ['ربح المحل لكل غرام مع المصنعية و الفائدة','خسارة المحل لكل غرام','ربح أو خسارة المحل لكل غرام'], total: ['إجمالي ربح المحل مع المصنعية و الفائدة','إجمالي خسارة المحل','إجمالي ربح أو خسارة المحل'], tax: 'الضريبة عليّ لكل غرام', taxTotal: 'إجمالي الضريبة عليّ', unit: 'غرام', hint: 'تقدير حسب سعر السوق والضريبة المختارة، وليس الربح الفعلي للمحل.', market: 'قيمة الذهب حسب سعر السوق العالمي (بدون المصنعية والفائدة والضريبة)' },
+        en: { question: 'Shop', after: 'after discount', states: ['making a surplus','making a loss','breaking even'], perGram: ['Shop surplus per gram including making charges and margin','Shop loss per gram','Shop gain or loss per gram'], total: ['Total shop surplus including making charges and margin','Total shop loss','Total shop gain or loss'], tax: 'My estimated tax per gram', taxTotal: 'My total estimated tax', unit: 'g', hint: 'Estimated against market price and selected tax, not the actual shop profit.', market: 'Gold value at market price (excluding making charges, margin and tax)' },
+        hi: { question: 'दुकान की स्थिति', after: 'छूट के बाद', states: ['लाभ','नुकसान','बराबर'], perGram: ['मेकिंग चार्ज और मार्जिन सहित प्रति ग्राम लाभ','दुकान का प्रति ग्राम नुकसान','दुकान का प्रति ग्राम लाभ या नुकसान'], total: ['मेकिंग चार्ज और मार्जिन सहित कुल लाभ','दुकान का कुल नुकसान','दुकान का कुल लाभ या नुकसान'], tax: 'मेरा प्रति ग्राम अनुमानित कर', taxTotal: 'मेरा कुल अनुमानित कर', unit: 'ग्राम', hint: 'बाजार मूल्य और चुने गए कर पर अनुमान, दुकान का वास्तविक लाभ नहीं।', market: 'बाजार मूल्य पर सोने की कीमत (मेकिंग, मार्जिन और कर के बिना)' }
+    }[lang] || {};
+    const el = document.getElementById(targetId);
+    if (!el || !data) return;
+    const mt=mkText(); if(data.knownMaking){labels.perGram=[mt.profit,mt.loss,mt.profit];labels.total=[mt.profitTotal,mt.lossTotal,mt.profitTotal];labels.hint=({ar:'الفائدة تقديرية بعد استبعاد المصنعية والضريبة وفق سعر السوق، وليست الربح الفعلي للمحل.',en:'Estimated margin after making charge and tax, not actual shop profit.',hi:'मेकिंग और कर के बाद अनुमानित मार्जिन, वास्तविक लाभ नहीं।'})[lang];}
+    const state = Math.abs(data.netTotal) < 0.0005 ? 2 : data.netTotal > 0 ? 0 : 1;
+    const color = ['var(--success)', 'var(--danger)', 'var(--text-main)'][state];
+    const icon = ['🟢','🔴','⚪'][state];
+    const fmt = n => Math.abs(n).toFixed(3);
+    const equationSign = (per, amount) => Math.abs(Number(fmt(per))*weight-Math.abs(amount)) >= 0.0005 ? "≈" : "=";
+    const perGram = state === 2 ? 0 : data.netPerGram;
+    const total = state === 2 ? 0 : data.netTotal;
+    const line = (label, per, totalLabel, amount, tone) => `<div class="simple-shop-line"><span>${label}: </span><strong style="color:${tone}"><bdi>${fmt(per)} ${currency}</bdi></strong><span class="simple-shop-equation">${totalLabel}: <bdi>${weight} ${labels.unit} × ${fmt(per)} ${equationSign(per, amount)} <strong style="color:${tone}">${fmt(amount)} ${currency}</strong></bdi></span></div>`;
+    el.innerHTML = `<div class="simple-shop-title">${labels.question} <span style="color:${color}">(${icon} ${labels.states[state]})</span>${after ? ` — ${labels.after}` : ''}</div>` + line(labels.perGram[state], perGram, labels.total[state], total, color) + (data.knownMaking?line(mt.fixed,data.fixedMakingPerGram,mt.total,data.fixedMakingTotal,'var(--text-main)'):'') + line(`${labels.tax} (${taxSettings().rate}%)`, data.taxPerGram, labels.taxTotal, data.taxTotal, 'var(--text-main)') + `<div class="simple-shop-hint">${labels.hint}</div>`;
+    if (!after) {
+        const marketNote = document.getElementById('simpleMarketValue');
+        marketNote.innerHTML = `${labels.market}: <b><bdi>${fmt(data.marketPrice * weight)} ${currency}</bdi></b>`;
+        // Keep the informational line at the end of the price card.
+        marketNote.parentElement.appendChild(marketNote);
+    }
+}
 function updateSummaryBox1(marketPrice, weight, profitPerGram, quotedTotal = (marketPrice + profitPerGram) * weight) {
     const box = document.getElementById('summaryBox1');
     const t = translations[goldData.currentLang];
@@ -3066,18 +3183,20 @@ function updateSummaryBox1(marketPrice, weight, profitPerGram, quotedTotal = (ma
     document.getElementById('summaryTotalGoldTitle').textContent = t.summaryTotalGoldTitle;
     document.getElementById('totalGoldValueBox').classList.remove('profit', 'loss');
     const grossDifference = quotedTotal - totalGoldValue;
-    const rawNet = grossDifference - data.taxTotal;
+    const rawNet = data.netTotal;
     const net = Math.abs(rawNet) < 0.0005 ? 0 : rawNet;
     const profitAmountEl = document.getElementById('totalShopProfitAmount');
     const profitBox = document.getElementById('totalShopProfitBox');
     const statusTextEl = document.getElementById('profitStatusText');
     profitAmountEl.innerHTML = `<bdi>${net > 0 ? '+' : ''}${net.toFixed(3)}</bdi> <span class="currency-sm">${currency}</span>`;
-    document.getElementById('summaryTotalProfitTitle').textContent = t.summaryTotalProfitTitle;
+    document.getElementById('summaryTotalProfitTitle').textContent = data.knownMaking?mkText().net:t.summaryTotalProfitTitle;
     document.getElementById('totalShopProfitFormula').innerHTML = `${t.quoteGrossLabel}: <bdi>${grossDifference.toFixed(3)}</bdi><br>${t.quoteTaxLabel} (${taxDescription()}): <bdi>${data.taxTotal.toFixed(3)}</bdi> ${currency}`;
+    if(data.knownMaking)document.getElementById('totalShopProfitFormula').innerHTML+=`<br>${mkText().total}: <bdi>${data.fixedMakingTotal.toFixed(3)}</bdi> ${currency}`;
     profitBox.classList.remove('profit', 'loss');
-    if (net > 0) { profitBox.classList.add('profit'); profitAmountEl.className = 'amount positive'; statusTextEl.className = 'status-text profit-text'; statusTextEl.textContent = t.quoteNetProfitStatus; }
-    else if (net < 0) { profitBox.classList.add('loss'); profitAmountEl.className = 'amount negative'; statusTextEl.className = 'status-text loss-text'; statusTextEl.textContent = t.quoteNetLossStatus; }
-    else { profitAmountEl.className = 'amount'; statusTextEl.className = 'status-text'; statusTextEl.textContent = t.quoteNetNeutralStatus; }
+    if (net > 0) { profitBox.classList.add('profit'); profitAmountEl.className = 'amount positive'; statusTextEl.className = 'status-text profit-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    else if (net < 0) { profitBox.classList.add('loss'); profitAmountEl.className = 'amount negative'; statusTextEl.className = 'status-text loss-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    else { profitAmountEl.className = 'amount'; statusTextEl.className = 'status-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    renderSimpleShopResult('simpleShopBefore', data, weight);
 }
 function updateSummaryBox2(marketPrice, weight, totalCost) {
     const box = document.getElementById('summaryBox2');
@@ -3089,18 +3208,24 @@ function updateSummaryBox2(marketPrice, weight, totalCost) {
     box.dataset.discount = JSON.stringify([marketPrice, weight, totalCost]);
     renderProfitBreakdownCard2(marketPrice, weight, totalCost);
     const gross = totalCost - marketPrice * weight;
-    const rawNet = gross - data.taxTotal;
+    const rawNet = data.netTotal;
     const net = Math.abs(rawNet) < 0.0005 ? 0 : rawNet;
     const afterAmountEl = document.getElementById('totalShopProfitAfterAmount');
     const afterBox = document.getElementById('totalShopProfitAfterBox');
     const statusTextEl = document.getElementById('profitAfterStatusText');
     afterAmountEl.innerHTML = `<bdi>${net > 0 ? '+' : ''}${net.toFixed(3)}</bdi> <span class="currency-sm">${currency}</span>`;
-    document.getElementById('summaryTotalProfitAfterTitle').textContent = t.summaryTotalProfitAfterTitle;
+    document.getElementById('summaryTotalProfitAfterTitle').textContent = data.knownMaking?mkText().after:t.summaryTotalProfitAfterTitle;
     document.getElementById('totalShopProfitAfterFormula').innerHTML = `${t.quoteGrossLabel}: <bdi>${gross.toFixed(3)}</bdi><br>${t.quoteTaxLabel} (${taxDescription()}): <bdi>${data.taxTotal.toFixed(3)}</bdi> ${currency}`;
+    if(data.knownMaking)document.getElementById('totalShopProfitAfterFormula').innerHTML+=`<br>${mkText().total}: <bdi>${data.fixedMakingTotal.toFixed(3)}</bdi> ${currency}`;
     afterBox.classList.remove('profit', 'loss');
-    if (net > 0) { afterBox.classList.add('profit'); afterAmountEl.className = 'amount positive'; statusTextEl.className = 'status-text profit-text'; statusTextEl.textContent = t.quoteNetProfitStatus; }
-    else if (net < 0) { afterBox.classList.add('loss'); afterAmountEl.className = 'amount negative'; statusTextEl.className = 'status-text loss-text'; statusTextEl.textContent = t.quoteNetLossStatus; }
-    else { afterAmountEl.className = 'amount'; statusTextEl.className = 'status-text'; statusTextEl.textContent = t.quoteNetNeutralStatus; }
+    if (net > 0) { afterBox.classList.add('profit'); afterAmountEl.className = 'amount positive'; statusTextEl.className = 'status-text profit-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    else if (net < 0) { afterBox.classList.add('loss'); afterAmountEl.className = 'amount negative'; statusTextEl.className = 'status-text loss-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    else { afterAmountEl.className = 'amount'; statusTextEl.className = 'status-text'; statusTextEl.textContent = quoteStatus(net,data.knownMaking); }
+    renderSimpleShopResult('simpleShopAfter', data, weight, true);
+    const advancedPriceTitle=document.getElementById('resBox4Title');
+    const advancedHint=({ar:'السعر الجديد للتفاوض',en:'New price to negotiate',hi:'बातचीत के लिए नई कीमत'})[goldData.currentLang];
+    advancedPriceTitle.textContent=t.resBox4Title;
+    const hintEl=document.createElement('span');hintEl.className='negotiation-hint';hintEl.style.display='block';hintEl.textContent=advancedHint;advancedPriceTitle.appendChild(hintEl);
     const msg = document.querySelector('#box2_1 .profit-msg');
     if (msg) {
         const diff = data.addition;
@@ -3118,70 +3243,66 @@ function updateSummaryBox2(marketPrice, weight, totalCost) {
     }[goldData.currentLang] || ['Final discounted price', 'Saved vs original offer', 'Extra vs original offer'];
     const original = Number(document.getElementById('totalPrice').value);
     const savings = original - totalCost;
-    compactTotal.innerHTML = `${compactLabels[0]}: <bdi><b>${totalCost.toFixed(3)}</b> ${currency}</bdi>`;
-    if (original > 0 && Math.abs(savings) >= 0.0005) compactTotal.innerHTML += `<br><b style="color:var(--${savings > 0 ? 'success' : 'danger'});">${compactLabels[savings > 0 ? 1 : 2]}: <bdi>${Math.abs(savings).toFixed(3)} ${currency}</bdi></b>`;
+    const negotiationLabel = ({ar:'السعر الجديد للتفاوض',en:'New price to negotiate',hi:'बातचीत के लिए नई कीमत'})[goldData.currentLang] || 'New price to negotiate';
+    compactTotal.innerHTML = `<div class="negotiation-label">${compactLabels[0]}</div><div class="negotiation-value"><bdi>${totalCost.toFixed(3)} <small>${currency}</small></bdi></div><div class="negotiation-hint">${negotiationLabel}</div>`;
+    if (original > 0 && Math.abs(savings) >= 0.0005) compactTotal.innerHTML += `<div class="negotiation-saving" style="color:var(--${savings > 0 ? 'success' : 'danger'});">${compactLabels[savings > 0 ? 1 : 2]}: <bdi>${Math.abs(savings).toFixed(3)} ${currency}</bdi></div>`;
     priceBox.appendChild(compactTotal);
     priceBox.style.borderColor = 'var(--primary)';
     priceBox.style.backgroundColor = 'var(--bg-card)';
 }
-function toggleDiscountType() { const discountType = document.querySelector('input[name="discountType"]:checked').value; if (discountType === 'normal') { document.getElementById('discountNormalSection').style.display = 'block'; document.getElementById('discountAdvancedSection').style.display = 'none'; calculateNormalDiscount(); } else { document.getElementById('discountNormalSection').style.display = 'none'; document.getElementById('discountAdvancedSection').style.display = 'block'; updateDiscountFieldStatus(); } }
-function updateDiscountFieldStatus() {
-    const customProfitInput = document.getElementById('customProfit');
-    const discountWarning = document.getElementById('discountWarning');
-    const discountAllowed = document.getElementById('discountAllowed');
-    const discountMinWarning = document.getElementById('discountMinWarning');
-    const maxDiscountDisplay = document.getElementById('maxDiscountDisplay');
-    const maxDiscountWarningDisplay = document.getElementById('maxDiscountWarningDisplay');
-    const minProfitWarningDisplay = document.getElementById('minProfitWarningDisplay');
-    const btnCalcAdvanced = document.getElementById('btnCalcAdvanced');
-    const minProfit = parseFloat(document.getElementById('minProfitSelect').value) || 4;
-    minProfitWarningDisplay.textContent = minProfit.toFixed(0);
-    if (lastStoreProfitPerGram > minProfit) {
-        const maxDiscount = lastStoreProfitPerGram - minProfit;
-        customProfitInput.disabled = false; customProfitInput.style.opacity = '1'; customProfitInput.style.cursor = 'text';
-        customProfitInput.placeholder = `مثال: ${maxDiscount.toFixed(3)} (الحد الأقصى)`;
-        discountWarning.style.display = 'none'; discountAllowed.style.display = 'block'; discountMinWarning.style.display = 'none';
-        maxDiscountDisplay.textContent = maxDiscount.toFixed(3); maxDiscountWarningDisplay.textContent = maxDiscount.toFixed(3);
-        btnCalcAdvanced.disabled = false; btnCalcAdvanced.style.opacity = '1'; btnCalcAdvanced.style.cursor = 'pointer';
-    } else {
-        customProfitInput.disabled = true; customProfitInput.style.opacity = '0.6'; customProfitInput.style.cursor = 'not-allowed';
-        customProfitInput.value = ''; customProfitInput.placeholder = '⛔ غير مسموح بالخصم';
-        discountWarning.style.display = 'block'; discountAllowed.style.display = 'none'; discountMinWarning.style.display = 'none';
-        btnCalcAdvanced.disabled = true; btnCalcAdvanced.style.opacity = '0.5'; btnCalcAdvanced.style.cursor = 'not-allowed';
-    }
+function discountLabels() {
+    return ({ar:{break:'⚖️ تعادل',half:'½ نص ربح المحل',waiting:'أدخل سعر السوق والوزن وسعر المحل أولاً.',capped:'السعر المحسوب أعلى من العرض الأصلي؛ تم اعتماد العرض الأصلي حتى لا تدفع زيادة.',noProfit:'العرض الأصلي لا يحقق فائضاً تقديرياً بعد الضريبة؛ تم الإبقاء على سعر العرض دون زيادة.',breakInfo:'سعر التعادل: قيمة الذهب بسعر السوق والضريبة فقط، دون فائض للمحل.',halfInfo:'تم تخفيض فائض المحل التقديري بعد الضريبة إلى النصف.',normalInfo:'الإضافة المختارة لكل غرام شاملة المصنعية والفائدة والضريبة.',advancedInfo:'الخصم من سعر المحل لكل غرام؛ الحد الأدنى هو الزيادة الإجمالية قبل خصم الضريبة.',limit:'الخصم المطلوب أكبر من الحد المسموح؛ تم تطبيق الحد الأقصى.',noRoom:'لا يوجد خصم متاح وفق الحد الأدنى المختار؛ تم اعتماد السعر الأصلي.',market:'سعر السوق',original:'السعر الأصلي',final:'السعر النهائي',saved:'وفّرت',gram:'غرام',cut:'الخصم لكل غرام'},en:{break:'⚖️ Break even',half:'½ Half shop surplus',waiting:'Enter market price, weight and shop quote first.',capped:'Calculated price exceeds the original quote; the original price is retained.',noProfit:'The original quote has no estimated surplus after tax; its price is retained.',breakInfo:'Break-even price covers market gold value and estimated tax only.',halfInfo:'Estimated shop surplus after tax is reduced by half.',normalInfo:'Selected markup per gram includes making charges, margin and tax.',advancedInfo:'Discount per gram from the quote; minimum gross markup is before tax deduction.',limit:'Requested discount exceeds the maximum; the maximum is applied.',noRoom:'No discount is available under the selected minimum; original price retained.',market:'Market price',original:'Original price',final:'Final price',saved:'Saved',gram:'g',cut:'Discount per gram'},hi:{break:'⚖️ बराबरी',half:'½ दुकान का आधा लाभ',waiting:'पहले बाजार मूल्य, वजन और दुकान की कीमत भरें।',capped:'नई कीमत मूल प्रस्ताव से अधिक है; मूल कीमत रखी गई है।',noProfit:'मूल प्रस्ताव में कर के बाद अनुमानित लाभ नहीं है; मूल कीमत रखी गई है।',breakInfo:'बराबरी की कीमत में बाजार मूल्य और अनुमानित कर ही शामिल हैं।',halfInfo:'कर के बाद अनुमानित लाभ आधा किया गया है।',normalInfo:'प्रति ग्राम अतिरिक्त राशि में मेकिंग चार्ज, मार्जिन और कर शामिल हैं।',advancedInfo:'दुकान की कीमत से प्रति ग्राम छूट; न्यूनतम अतिरिक्त राशि कर घटाने से पहले है।',limit:'मांगी गई छूट अधिक है; अधिकतम छूट लागू है।',noRoom:'चुनी सीमा पर छूट नहीं है; मूल कीमत रखी गई है।',market:'बाजार मूल्य',original:'मूल कीमत',final:'अंतिम कीमत',saved:'बचत',gram:'ग्राम',cut:'प्रति ग्राम छूट'}})[goldData.currentLang];
 }
-function updateDiscountTypeStatus() {
-    const normalRadio = document.querySelector('input[name="discountType"][value="normal"]');
-    const advancedRadio = document.querySelector('input[name="discountType"][value="advanced"]');
-    const normalLabel = document.getElementById('discountNormalLabel');
-    const advancedLabel = document.getElementById('discountAdvancedLabel');
-    const disabledMsg = document.getElementById('discountTypeDisabledMsg');
-    const box2_1 = document.getElementById('box2_1');
-    const box2_2 = document.getElementById('box2_2');
-    const summaryBox2 = document.getElementById('summaryBox2');
-    if (lastStoreProfitPerGram < 0) {
-        normalRadio.disabled = true; advancedRadio.disabled = true;
-        normalLabel.classList.add('disabled'); advancedLabel.classList.add('disabled');
-        disabledMsg.style.display = 'block';
-        document.getElementById('normalDiscountSelect').disabled = true;
-        document.getElementById('customProfit').disabled = true;
-        document.getElementById('btnCalcNormal').disabled = true;
-        document.getElementById('btnCalcAdvanced').disabled = true;
-        document.getElementById('minProfitSelect').disabled = true;
-        box2_1.classList.remove('active'); box2_2.classList.remove('active');
-        document.getElementById('gramWithProfit').innerHTML = '0.00 <span class="currency">د.ب</span>';
-        document.getElementById('totalWithProfit').innerHTML = '0.00 <span class="currency">د.ب</span>';
-        summaryBox2.style.display = 'none';
-    } else {
-        normalRadio.disabled = false; advancedRadio.disabled = false;
-        normalLabel.classList.remove('disabled'); advancedLabel.classList.remove('disabled');
-        disabledMsg.style.display = 'none';
-        document.getElementById('normalDiscountSelect').disabled = false;
-        document.getElementById('minProfitSelect').disabled = false;
-        document.getElementById('btnCalcNormal').disabled = false;
-        toggleDiscountType();
+function discountInputs(){const m=Number(document.getElementById('marketPriceDisplay').value),w=Number(document.getElementById('totalWeight').value),o=Number(document.getElementById('totalPrice').value);return makingReady()&&[m,w,o].every(x=>Number.isFinite(x)&&x>0)?{m,w,o}:null;}
+function currentDiscountMode(){const mode=document.querySelector('input[name="discountType"]:checked')?.value;return ['normal','break','half'].includes(mode)?mode:'normal';}
+function discountPlan(m,w,o,mode,addition,minMarkup,requestedCut,fraction,fixedMaking=null){
+    const known=validMaking(fixedMaking),fixed=known?Number(fixedMaking):0,base=m+fixed;
+    const originalGram=o/w, gross=originalGram-m, net=originalGram*(1-fraction)-base;
+    const maxCut=Math.max(0,gross-minMarkup);
+    let gram=originalGram, reason='', appliedCut=0;
+    if(mode==='normal'){gram=known?(base+Math.max(0,addition))/(1-fraction):m+Math.max(0,addition);if(gram>originalGram){gram=originalGram;reason='capped';}}
+    else if(mode==='break'||mode==='half'){
+        if(net<=1e-9){reason='noProfit';}
+        else {gram=(base+(mode==='half'?net/2:0))/(1-fraction);}
     }
+    const total=Math.min(o,gram*w);
+    return {gram:total/w,total,maxCut,reason,appliedCut,netPerGram:total/w*(1-fraction)-base};
 }
+function setDiscountNote(message){const n=document.getElementById('discountAutoNote');n.textContent=message||'';n.style.display=message?'block':'none';}
+function clearDiscountResult(){const b=document.getElementById('summaryBox2');b.style.display='none';delete b.dataset.discount;for(const id of ['gramWithProfit','totalWithProfit']){const el=document.getElementById(id);el.textContent='—';el.parentElement.classList.remove('active');el.parentElement.querySelectorAll('.profit-msg,.price-note-discount,.price-note-original').forEach(x=>x.remove());}}
+function toggleDiscountType(){
+    const mode=currentDiscountMode();
+    document.getElementById('discountNormalSection').style.display=mode==='normal'?'block':'none';
+    const d=discountInputs();
+    if(!d){clearDiscountResult();setDiscountNote(discountLabels().waiting);return;}
+    const b=document.getElementById('summaryBox1');const old=b.dataset.quote?JSON.parse(b.dataset.quote):[];
+    if(b.style.display==='none'||old[0]!==d.m||old[1]!==d.w||old[3]!==d.o){calculateProfit(true);return;}
+    calculateSelectedDiscount();
+}
+function updateDiscountFieldStatus(){
+    const d=discountInputs();const min=Number(document.getElementById('minProfitSelect').value)||0;
+    const max=d?Math.max(0,d.o/d.w-d.m-min):0;
+    const input=document.getElementById('customProfit'),button=document.getElementById('btnCalcAdvanced');
+    input.disabled=!d||max<=1e-9;button.disabled=!d;
+    input.style.opacity=input.disabled?'0.6':'1';input.style.cursor=input.disabled?'not-allowed':'text';
+    button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
+    input.max=String(max);input.placeholder=max.toFixed(3);
+    document.getElementById('minProfitWarningDisplay').textContent=min.toFixed(3);
+    document.getElementById('maxDiscountDisplay').textContent=max.toFixed(3);
+    document.getElementById('maxDiscountWarningDisplay').textContent=max.toFixed(3);
+    document.getElementById('discountWarning').style.display=d&&max<=1e-9?'block':'none';
+    document.getElementById('discountAllowed').style.display=d&&max>1e-9?'block':'none';
+    document.getElementById('discountMinWarning').style.display='none';
+}
+function updateDiscountTypeStatus(){
+    const valid=!!discountInputs();
+    document.querySelectorAll('#discountTypeContainer input').forEach(el=>{el.disabled=false;el.closest('label').classList.remove('disabled');});
+    document.getElementById('discountTypeDisabledMsg').style.display='none';
+    ['normalDiscountSelect','minProfitSelect','btnCalcNormal'].forEach(id=>document.getElementById(id).disabled=!valid);
+    updateDiscountFieldStatus();
+}
+function refreshDiscountLabels(){const l=discountLabels();document.getElementById('discountBreakText').textContent=l.break;document.getElementById('discountHalfText').textContent=l.half;}
+
 function toggleManualLocation() { const container = document.getElementById('manualLocationContainer'); container.style.display = (container.style.display === 'none' || container.style.display === '') ? 'block' : 'none'; }
 function setManualLocation() {
     const lat = parseFloat(document.getElementById('manualLat').value);
@@ -3268,11 +3389,13 @@ function displayLocationInfo(coords) {
     </div>`;
 }
 function stopWatchingLocation() { if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
-function calculateProfit() {
+function calculateProfit(silent = false) {
     const marketPrice = parseFloat(document.getElementById('marketPriceDisplay').value) || 0;
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
     const totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
-    if (marketPrice <= 0 || weight <= 0 || totalPrice <= 0) { alert("الرجاء تعبئة بيانات السعر والوزن والسعر المعروض."); return; }
+    if (marketPrice <= 0 || weight <= 0 || totalPrice <= 0) { if(!silent) alert("الرجاء تعبئة بيانات السعر والوزن والسعر المعروض."); return; }
+    if(!makingReady()){if(!silent)alert(mkText().invalid);return;}
+    renderMakingControls();
     const goldValue = marketPrice * weight;
     const pricePerGramStore = totalPrice / weight;
     const totalProfit = totalPrice - goldValue;
@@ -3280,19 +3403,9 @@ function calculateProfit() {
     lastStorePricePerGram = pricePerGramStore;
     lastStoreProfitPerGram = profitPerGram;
     lastTotalWeight = weight;
-    updateDiscountTypeStatus();
-    updateDiscountFieldStatus();
-    if (lastStoreProfitPerGram >= 0) calculateNormalDiscount();
-    else {
-        const currency = goldData.currentLang === 'ar' ? 'د.ب' : 'BHD';
-        document.getElementById('gramWithProfit').innerHTML = `0.00 <span class="currency">${currency}</span>`;
-        document.getElementById('totalWithProfit').innerHTML = `0.00 <span class="currency">${currency}</span>`;
-        document.getElementById('box2_1').classList.remove('active');
-        document.getElementById('box2_2').classList.remove('active');
-        document.getElementById('summaryBox2').style.display = 'none';
-    }
+
     updateSummaryBox1(marketPrice, weight, profitPerGram, totalPrice);
-    if (pricePerGramStore < marketPrice && pricePerGramStore > 0 && weight >= 1) {
+    if (!silent && pricePerGramStore < marketPrice && pricePerGramStore > 0 && weight >= 1) {
         const diff = (marketPrice - pricePerGramStore).toFixed(3);
         alert(`⚠️ تنبيه: سعر الغرام في المحل (${pricePerGramStore.toFixed(3)} د.ب) أقل من سعر السوق (${marketPrice.toFixed(3)} د.ب) بفارق ${diff} د.ب.`);
     }
@@ -3300,6 +3413,7 @@ function calculateProfit() {
     document.getElementById('box1_1').classList.add('active');
     document.getElementById('box1_2').classList.add('active');
     document.getElementById('saveContainer').style.display = 'block';
+    syncWeight(); updateDiscountTypeStatus(); toggleDiscountType();
 }
 function renderProfitBreakdownCard2(marketPrice, weight, totalCost) {
     const card = document.getElementById('profitPerGramCard2Box');
@@ -3307,143 +3421,38 @@ function renderProfitBreakdownCard2(marketPrice, weight, totalCost) {
     document.getElementById('profitPerGramCard2Title').textContent = translations[goldData.currentLang].discountChargesTitle;
     renderQuotedChargeBreakdown(weight, marketPrice, totalCost, 'profitPerGramBreakdownText');
 }
-function calculateNormalDiscount() {
-    const marketPrice = parseFloat(document.getElementById('marketPriceDisplay').value) || 0;
-    const weight = lastTotalWeight || parseFloat(document.getElementById('totalWeight').value) || 0;
-    const selectedProfit = parseFloat(document.getElementById('normalDiscountSelect').value) || 0;
-    const originalTotal = parseFloat(document.getElementById('totalPrice').value) || 0;
-    if (marketPrice <= 0 || weight <= 0) return;
-    const currency = goldData.currentLang === 'ar' ? 'د.ب' : 'BHD';
-    const totalGoldValue = marketPrice * weight;
-    let targetGramPrice, totalCost;
-    if (weight < 1) {
-        totalCost = totalGoldValue + selectedProfit;
-        targetGramPrice = totalCost;
-    } else {
-        targetGramPrice = marketPrice + selectedProfit;
-        totalCost = targetGramPrice * weight;
-    }
-    document.getElementById('gramWithProfit').innerHTML = `${targetGramPrice.toFixed(3)} <span class="currency">${currency}</span>`;
-    document.getElementById('totalWithProfit').innerHTML = `${totalCost.toFixed(3)} <span class="currency">${currency}</span>`;
-    const gramWithProfitEl = document.getElementById('gramWithProfit');
-    const gramCard = gramWithProfitEl.parentElement;
-    gramCard.querySelectorAll('.profit-msg, .price-note-discount').forEach(el => el.remove());
-    const priceNote = document.createElement('div');
-    priceNote.className = 'price-note-discount';
-    if (weight < 1) {
-        priceNote.innerHTML = `💡 <b>الوزن أقل من 1 غرام</b>: السعر المعروض هو <b>السعر النهائي للقطعة</b> (وليس للغرام).`;
-    } else {
-        const wholeGrams = Math.floor(weight);
-        const fracGrams = +(weight - wholeGrams).toFixed(3);
-        let breakdown = `💡 ${marketPrice.toFixed(3)} (سعر السوق) + ${selectedProfit.toFixed(3)} (إضافة) = <b style="color:var(--success);">${targetGramPrice.toFixed(3)}</b> ${currency}<br><small>السعر مطبّق لكل غرام بما فيه الكسور</small>`;
-        if (fracGrams > 0.001) {
-            breakdown += `<br>• ${wholeGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${(wholeGrams * targetGramPrice).toFixed(3)}</b> ${currency}`;
-            breakdown += `<br>• ${fracGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${(fracGrams * targetGramPrice).toFixed(3)}</b> ${currency}`;
-            breakdown += `<br><b style="color:var(--primary-hover);">الإجمالي = ${totalCost.toFixed(3)} ${currency}</b>`;
-        } else {
-            breakdown += `<br>${wholeGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${totalCost.toFixed(3)}</b> ${currency}`;
-        }
-        priceNote.innerHTML = breakdown;
-    }
-    gramCard.appendChild(priceNote);
-    const msgSpan = document.createElement('span');
-    msgSpan.className = 'profit-msg';
-    msgSpan.style.display = 'block'; msgSpan.style.fontSize = '0.75em'; msgSpan.style.fontWeight = 'normal';
-    msgSpan.style.marginTop = '5px'; msgSpan.style.color = 'var(--success)';
-    msgSpan.textContent = ''; // populated from the actual discounted total
-    gramCard.appendChild(msgSpan);
-    const totalWithProfitEl = document.getElementById('totalWithProfit');
-    const totalCard = totalWithProfitEl.parentElement;
-    totalCard.querySelectorAll('.price-note-original').forEach(el => el.remove());
-    const totalNote = document.createElement('div');
-    totalNote.className = 'price-note-original';
-    if (originalTotal > 0 && Math.abs(originalTotal - totalCost) > 0.001) {
-        const savings = originalTotal - totalCost;
-        const savedClass = savings > 0 ? 'color:var(--success);' : 'color:var(--danger);';
-        const savedLabel = savings > 0 ? '✅ وفّرت' : '⚠️ دفعت زيادة';
-        totalNote.innerHTML = `السعر الأصلي كان: <span class="original-price">${originalTotal.toFixed(3)} ${currency}</span><br>السعر بعد الخصم: <span class="final-price">${totalCost.toFixed(3)} ${currency}</span><br><span style="${savedClass} font-weight: bold;">${savedLabel}: ${Math.abs(savings).toFixed(3)} ${currency}</span>`;
-    } else {
-        totalNote.innerHTML = `💡 السعر النهائي بعد إضافة (مصنعية + فائدة + ضريبة)`;
-    }
-    totalCard.appendChild(totalNote);
-    const profitBox2 = document.getElementById('box2_1');
-    profitBox2.style.borderColor = 'var(--success)'; profitBox2.style.backgroundColor = 'rgba(46, 125, 50, 0.08)';
-    document.getElementById('box2_1').classList.add('active');
-    document.getElementById('box2_2').classList.add('active');
-    updateSummaryBox2(marketPrice, weight, totalCost);
+function calculateSelectedDiscount(){
+    const d=discountInputs();if(!d){clearDiscountResult();setDiscountNote(discountLabels().waiting);return;}
+    const mode=currentDiscountMode(), l=discountLabels(), currency=goldData.currentLang==='ar'?'د.ب':'BHD';
+    const addition=Number(document.getElementById('normalDiscountSelect').value)||0;
+    const minMarkup=Number(document.getElementById('minProfitSelect').value)||0;
+    const requested=Math.max(0,Number(document.getElementById('customProfit').value)||0);
+    const plan=discountPlan(d.m,d.w,d.o,mode,addition,minMarkup,requested,taxFraction(),currentMaking());
+    const money=n=>n.toFixed(3), value=n=>`<bdi>${money(n)}</bdi> <span class="currency">${currency}</span>`;
+    document.getElementById('gramWithProfit').innerHTML=value(plan.gram);
+    document.getElementById('totalWithProfit').innerHTML=value(plan.total);
+    const gramCard=document.getElementById('box2_1'),totalCard=document.getElementById('box2_2');
+    gramCard.querySelectorAll('.profit-msg,.price-note-discount,.price-note-original').forEach(e=>e.remove());
+    totalCard.querySelectorAll('.price-note-original').forEach(e=>e.remove());
+    const note=document.createElement('div');note.className='price-note-discount';
+    note.innerHTML=`${l.market}: <bdi>${money(d.m)} ${currency}</bdi><br>${l.cut}: <bdi>${money(Math.max(0,d.o/d.w-plan.gram))} ${currency}</bdi><br><bdi>${d.w} ${l.gram} × ${money(plan.gram)} ${Math.abs(Number(money(plan.gram))*d.w-plan.total)>=0.0005?'≈':'='} <b>${money(plan.total)} ${currency}</b></bdi>`;
+    gramCard.appendChild(note);const msg=document.createElement('span');msg.className='profit-msg';gramCard.appendChild(msg);
+    const totalNote=document.createElement('div');totalNote.className='price-note-original';totalNote.innerHTML=`${l.original}: <bdi>${money(d.o)} ${currency}</bdi><br>${l.final}: <bdi>${money(plan.total)} ${currency}</bdi><br><b style="color:var(--success)">${l.saved}: <bdi>${money(Math.max(0,d.o-plan.total))} ${currency}</bdi></b>`;totalCard.appendChild(totalNote);
+    gramCard.classList.add('active');totalCard.classList.add('active');
+    const mk=mkText(),known=currentMaking()!==null;setDiscountNote([known?mk[mode]:l[mode+'Info'],known&&plan.reason==='noProfit'?mk.noProfit:l[plan.reason]].filter(Boolean).join(' '));
+    updateSummaryBox2(d.m,d.w,plan.total);
 }
-function calculateCustomPrice() {
-    const storePricePerGram = lastStorePricePerGram;
-    const weight = lastTotalWeight;
-    const originalTotal = parseFloat(document.getElementById('totalPrice').value) || 0;
-    const customProfitInput = parseFloat(document.getElementById('customProfit').value) || 0;
-    const minProfit = parseFloat(document.getElementById('minProfitSelect').value) || 4;
-    const maxAllowedDiscount = lastStoreProfitPerGram - minProfit;
-    if (customProfitInput > maxAllowedDiscount) {
-        const minWarning = translations[goldData.currentLang].discountMinWarning + maxAllowedDiscount.toFixed(3) + ' د.ب';
-        document.getElementById('discountMinWarning').style.display = 'block';
-        document.getElementById('maxDiscountWarningDisplay').textContent = maxAllowedDiscount.toFixed(3);
-        alert(minWarning);
-        document.getElementById('customProfit').value = ''; document.getElementById('customProfit').focus();
-        return;
-    }
-    if (storePricePerGram <= 0 || weight <= 0) { alert("الرجاء تحليل السعر أولاً."); return; }
-    const customProfit = -1 * customProfitInput;
-    const targetGramPrice = storePricePerGram + customProfit;
-    const totalCost = targetGramPrice * weight;
-    const currency = goldData.currentLang === 'ar' ? 'د.ب' : 'BHD';
-    document.getElementById('gramWithProfit').innerHTML = `${targetGramPrice.toFixed(3)} <span class="currency">${currency}</span>`;
-    document.getElementById('totalWithProfit').innerHTML = `${totalCost.toFixed(3)} <span class="currency">${currency}</span>`;
-    const newShopProfit = lastStoreProfitPerGram - customProfitInput;
-    const gramWithProfitEl = document.getElementById('gramWithProfit');
-    const gramCard = gramWithProfitEl.parentElement;
-    gramCard.querySelectorAll('.profit-msg, .price-note-discount').forEach(el => el.remove());
-    const priceNote = document.createElement('div');
-    priceNote.className = 'price-note-discount';
-    if (weight < 1) {
-        priceNote.innerHTML = `💡 <b>الوزن أقل من 1 غرام</b>: السعر المعروض هو <b>السعر النهائي للقطعة</b>.`;
-    } else {
-        const wholeGrams = Math.floor(weight);
-        const fracGrams = +(weight - wholeGrams).toFixed(3);
-        let breakdown = `💡 خصم ${customProfitInput.toFixed(3)} ${currency} لكل غرام<br>${storePricePerGram.toFixed(3)} − ${customProfitInput.toFixed(3)} = <b style="color:var(--success);">${targetGramPrice.toFixed(3)}</b> ${currency}<br><small>السعر مطبّق لكل غرام بما فيه الكسور</small>`;
-        if (fracGrams > 0.001) {
-            breakdown += `<br>• ${wholeGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${(wholeGrams * targetGramPrice).toFixed(3)}</b> ${currency}`;
-            breakdown += `<br>• ${fracGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${(fracGrams * targetGramPrice).toFixed(3)}</b> ${currency}`;
-            breakdown += `<br><b style="color:var(--primary-hover);">الإجمالي = ${totalCost.toFixed(3)} ${currency}</b>`;
-        } else {
-            breakdown += `<br>${wholeGrams} غرام × ${targetGramPrice.toFixed(3)} = <b>${totalCost.toFixed(3)}</b> ${currency}`;
-        }
-        priceNote.innerHTML = breakdown;
-    }
-    gramCard.appendChild(priceNote);
-    const msgSpan = document.createElement('span');
-    msgSpan.className = 'profit-msg';
-    msgSpan.style.display = 'block'; msgSpan.style.fontSize = '0.75em'; msgSpan.style.fontWeight = 'normal'; msgSpan.style.marginTop = '5px';
-    msgSpan.textContent = ''; // populated from the actual discounted total
-    gramCard.appendChild(msgSpan);
-    const totalWithProfitEl = document.getElementById('totalWithProfit');
-    const totalCard = totalWithProfitEl.parentElement;
-    totalCard.querySelectorAll('.price-note-original').forEach(el => el.remove());
-    const totalNote = document.createElement('div');
-    totalNote.className = 'price-note-original';
-    if (originalTotal > 0 && Math.abs(originalTotal - totalCost) > 0.001) {
-        const savings = originalTotal - totalCost;
-        const savedClass = savings > 0 ? 'color:var(--success);' : 'color:var(--danger);';
-        const savedLabel = savings > 0 ? '✅ وفّرت' : '⚠️ دفعت زيادة';
-        totalNote.innerHTML = `السعر الأصلي كان: <span class="original-price">${originalTotal.toFixed(3)} ${currency}</span><br>السعر بعد الخصم: <span class="final-price">${totalCost.toFixed(3)} ${currency}</span><br><span style="${savedClass} font-weight: bold;">${savedLabel}: ${Math.abs(savings).toFixed(3)} ${currency}</span>`;
-    } else {
-        totalNote.innerHTML = `💡 السعر النهائي بعد الخصم`;
-    }
-    totalCard.appendChild(totalNote);
-    const profitBox2 = document.getElementById('box2_1');
-    if (newShopProfit > 0.001) { profitBox2.style.borderColor = 'var(--success)'; profitBox2.style.backgroundColor = 'rgba(46, 125, 50, 0.08)'; }
-    else if (newShopProfit < -0.001) { profitBox2.style.borderColor = 'var(--danger)'; profitBox2.style.backgroundColor = 'rgba(198, 40, 40, 0.08)'; }
-    else { profitBox2.style.borderColor = 'var(--border-color)'; profitBox2.style.backgroundColor = 'var(--bg-body)'; }
-    document.getElementById('box2_1').classList.add('active');
-    document.getElementById('box2_2').classList.add('active');
-    updateSummaryBox2(storePricePerGram - lastStoreProfitPerGram, weight, totalCost);
+function refreshActiveDiscountQuote(){
+    const b=document.getElementById('summaryBox1');if(b.style.display==='none'||!b.dataset.quote)return;
+    if(discountInputs())calculateProfit(true);
+    else {b.style.display='none';delete b.dataset.quote;clearDiscountResult();document.getElementById('saveContainer').style.display='none';document.getElementById('pricePerGramStore').textContent='—';document.getElementById('simpleMarketValue').textContent='';document.getElementById('box1_1').querySelectorAll('.smart-note,.smart-subtitle,.gram-breakdown-note,.small-weight-note,.status-inline').forEach(e=>e.remove());document.getElementById('profitOnly').innerHTML='';}
 }
+['marketPriceDisplay','totalWeight','totalPrice'].forEach(id=>document.getElementById(id).addEventListener('change',refreshActiveDiscountQuote));
+function calculateNormalDiscount(){if(currentDiscountMode()==='normal')toggleDiscountType();}
+function calculateCustomPrice(){ /* Legacy hidden controls; advanced discount is no longer available. */ }
+
 function saveToComparison() {
+    if(!discountInputs()){alert(makingReady()?discountLabels().waiting:mkText().invalid);return;}
     const shopName = document.getElementById('shopNameInput').value.trim() || "محل غير مسمى";
     const weight = parseFloat(document.getElementById('totalWeight').value) || 0;
     const totalPrice = parseFloat(document.getElementById('totalPrice').value) || 0;
@@ -3454,12 +3463,12 @@ function saveToComparison() {
     if(editingShopId) {
         const idx = goldData.savedShops.findIndex(s => s.id === editingShopId);
         if(idx !== -1) {
-            goldData.savedShops[idx] = { ...goldData.savedShops[idx], name: shopName, weight, totalPrice, pricePerGram: pricePerGramStore, profitPerGram, marketPrice, images: { ...attachedImages }, gps: resolvedGPS };
+            goldData.savedShops[idx] = { ...goldData.savedShops[idx], name: shopName, weight, totalPrice, pricePerGram: pricePerGramStore, profitPerGram, marketPrice, fixedMakingPerGram:currentMaking(), images: { ...attachedImages }, gps: resolvedGPS };
         }
         editingShopId = null;
         document.getElementById('btnSaveShop').innerText = translations[goldData.currentLang].btnSaveShop;
     } else {
-        goldData.savedShops.push({ id: Date.now(), name: shopName, weight, totalPrice, pricePerGram: pricePerGramStore, profitPerGram, marketPrice, images: { ...attachedImages }, gps: resolvedGPS });
+        goldData.savedShops.push({ id: Date.now(), name: shopName, weight, totalPrice, pricePerGram: pricePerGramStore, profitPerGram, marketPrice, fixedMakingPerGram:currentMaking(), images: { ...attachedImages }, gps: resolvedGPS });
     }
     document.getElementById('shopNameInput').value = '';
     removeAttachedImage(1); removeAttachedImage(2); resolvedGPS = null;
@@ -3584,6 +3593,7 @@ function editShopRow(id) {
     document.getElementById('shopNameInput').value = shop.name;
     document.getElementById('totalWeight').value = shop.weight;
     document.getElementById('totalPrice').value = shop.totalPrice;
+    setMaking(shop.fixedMakingPerGram);saveDraft();
     syncWeight(); calculateProfit();
     if(shop.images && shop.images[1]) attachImageToPreview(1, shop.images[1]);
     if(shop.images && shop.images[2]) attachImageToPreview(2, shop.images[2]);
@@ -3670,12 +3680,32 @@ function applyFontBold() {
     btn.setAttribute('aria-pressed',String(goldData.fontBold));
 }
 function toggleFontBold() { goldData.fontBold = !goldData.fontBold; applyFontBold(); saveLocalData(); }
-function toggleTheme() { const targetTheme = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', targetTheme); goldData.theme = targetTheme; const isDark = targetTheme === 'dark'; document.getElementById('themeIcon').innerText = isDark ? '☀️' : '🌙'; document.getElementById('themeText').innerText = isDark ? translations[goldData.currentLang].themeDay : translations[goldData.currentLang].themeNight; saveLocalData(); }
+const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+function themePreference(){return ['system','light','dark'].includes(goldData.themePreference) ? goldData.themePreference : 'system';}
+function applyTheme(){
+    const preference=themePreference();
+    goldData.themePreference=preference;
+    const dark=preference==='dark'||(preference==='system'&&systemThemeQuery.matches);
+    const effective=dark?'dark':'light';
+    goldData.theme=effective;
+    document.documentElement.setAttribute('data-theme',effective);
+    const labels=({ar:['حسب النظام','نهاري','ليلي','اضغط لتغيير المظهر: حسب النظام، نهاري، ليلي'],en:['System theme','Light','Dark','Cycle system, light and dark appearance'],hi:['सिस्टम थीम','दिन','रात','सिस्टम, दिन और रात का रूप बदलें']})[goldData.currentLang]||['System theme','Light','Dark','Cycle system, light and dark appearance'];
+    const i=['system','light','dark'].indexOf(preference);
+    document.getElementById('themeIcon').textContent=['◐','☀️','🌙'][i];
+    document.getElementById('themeText').textContent=labels[i];
+    const button=document.getElementById('themeToggle');button.title=labels[3];button.setAttribute('aria-label',labels[i]+'. '+labels[3]);
+    const chart=document.querySelector('#tradingview-page iframe');
+    if(chart){const url=new URL(chart.getAttribute('src'),location.href);if(url.searchParams.get('theme')!==effective){url.searchParams.set('theme',effective);url.searchParams.set('toolbarbg',dark?'1e1e1e':'f1f3f6');chart.setAttribute('src',url.toString());}}
+}
+function toggleTheme(){const options=['system','light','dark'];goldData.themePreference=options[(options.indexOf(themePreference())+1)%options.length];applyTheme();saveLocalData();}
+function onSystemThemeChange(){if(themePreference()==='system')applyTheme();}
+if(systemThemeQuery.addEventListener)systemThemeQuery.addEventListener('change',onSystemThemeChange);else if(systemThemeQuery.addListener)systemThemeQuery.addListener(onSystemThemeChange);
 function changeLanguage() {
     const lang = document.getElementById('langSelect').value;
     goldData.currentLang = lang;
     translateMobileTools();
     translateFontControls();
+    applyTheme();
     updateManualPriceStatus();
     const t = translations[lang];
     document.getElementById('devTag').innerText = t.devTag;
@@ -3703,9 +3733,10 @@ function changeLanguage() {
     document.getElementById('secTitle2').innerText = t.secTitle2;
     document.getElementById('lblDiscountType').innerText = t.lblDiscountType;
     document.getElementById('discountNormalText').innerText = t.discountNormal;
-    document.getElementById('discountAdvancedText').innerText = t.discountAdvanced;
+    refreshDiscountLabels();
     document.getElementById('discountTypeDisabledMsg').innerHTML = t.discountDisabled;
     document.getElementById('lblNormalDiscount').innerText = t.lblNormalDiscount;
+    renderMakingControls();
     document.getElementById('lblMinProfit').innerText = t.lblMinProfit;
     document.getElementById('lblCustomProfit').innerText = t.lblCustomProfit;
     document.getElementById('customProfit').placeholder = t.phCustomProfit;
@@ -3727,7 +3758,7 @@ function changeLanguage() {
     const discountSummary = document.getElementById('summaryBox2');
     if (discountSummary.style.display !== 'none' && discountSummary.dataset.discount) updateSummaryBox2(...JSON.parse(discountSummary.dataset.discount));
     const quotedSummary = document.getElementById('summaryBox1');
-    if (quotedSummary.style.display !== 'none' && quotedSummary.dataset.quote) updateSummaryBox1(...JSON.parse(quotedSummary.dataset.quote));
+    if (quotedSummary.style.display !== 'none' && quotedSummary.dataset.quote) { updateSummaryBox1(...JSON.parse(quotedSummary.dataset.quote)); toggleDiscountType(); }
     document.getElementById('lblSaveShop').innerText = t.lblSaveShop;
     document.getElementById('shopNameInput').placeholder = t.shopNamePlaceholder;
     document.getElementById('btnSaveShop').innerText = editingShopId ? t.btnUpdateShop : t.btnSaveShop;
@@ -3825,6 +3856,7 @@ function changeLanguage() {
     document.getElementById('helpBtnText').innerText = t.helpBtnText;
     renderUsageGuide();
     renderTaxLabels();
+    renderMakingControls();
     document.getElementById('fabMenuHeader').innerText = t.fabMenuHeader;
     document.getElementById('fabExportTxt').innerText = t.fabExportTxt;
     document.getElementById('fabImportTxt').innerText = t.fabImportTxt;
@@ -3878,8 +3910,7 @@ function importBackupData(event) {
                 saveLocalData();
                 document.getElementById('langSelect').value = goldData.currentLang;
                 changeLanguage();
-                if(goldData.theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.getElementById('themeIcon').innerText = '☀️'; document.getElementById('themeText').innerText = translations[goldData.currentLang].themeDay; }
-                else { document.getElementById('themeText').innerText = translations[goldData.currentLang].themeNight; }
+                applyTheme();
                 setFontSize(goldData.fontSize, null);
                 applyMode();
                 renderComparisonTable(); renderBullionTable(); renderJewelryTable();
@@ -4160,8 +4191,7 @@ window.onload = function() {
     document.getElementById('langSelect').value = goldData.currentLang;
     initMobileTools();
     changeLanguage();
-    if(goldData.theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.getElementById('themeIcon').innerText = '☀️'; document.getElementById('themeText').innerText = translations[goldData.currentLang].themeDay; }
-    else { document.getElementById('themeText').innerText = translations[goldData.currentLang].themeNight; }
+    applyTheme();
     if (!goldData.fontControlsVersion) { goldData.fontSize = FONT_DEFAULT; goldData.fontBold = false; }
     setFontSize(goldData.fontSize);
     applyMode();
@@ -4193,13 +4223,13 @@ window.onload = function() {
     document.getElementById('normalDiscountSelect').disabled = true;
     document.getElementById('btnCalcNormal').disabled = true;
     document.getElementById('discountNormalLabel').classList.add('disabled');
-    document.getElementById('discountAdvancedLabel').classList.add('disabled');
     document.getElementById('mapContainer').style.display = 'none';
     document.getElementById('manualLocationContainer').style.display = 'none';
     document.getElementById('summaryBox1').style.display = 'none';
     document.getElementById('summaryBox2').style.display = 'none';
     document.getElementById('saveContainer').style.display = 'none';
     restoreDraft();
+    renderMakingControls();
     updateSelectedPrice();
     document.getElementById('statusText').textContent = translations[goldData.currentLang].statusLoading;
     fetchGoldPrices();

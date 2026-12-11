@@ -773,22 +773,8 @@ body.mode-simple #box1_1.simple-subgram.active > .simple-subgram-price {display:
 <div id="discountNormalSection">
 <div class="form-group">
 <label id="lblNormalDiscount" for="normalDiscountSelect">اختر (مصنعية + فائدة + ضريبة) الإضافية لكل غرام (د.ب):</label>
-<select id="normalDiscountSelect" class="form-control" onchange="calculateNormalDiscount()">
-<option value="0.5">0.5 د.ب</option><option value="1">1 د.ب</option><option value="1.5">1.5 د.ب</option>
-<option value="2" selected>2 د.ب</option><option value="2.5">2.5 د.ب</option><option value="3">3 د.ب</option>
-<option value="3.5">3.5 د.ب</option><option value="4">4 د.ب</option><option value="4.5">4.5 د.ب</option>
-<option value="5">5 د.ب</option><option value="5.5">5.5 د.ب</option><option value="6">6 د.ب</option>
-<option value="6.5">6.5 د.ب</option><option value="7">7 د.ب</option><option value="7.5">7.5 د.ب</option>
-<option value="8">8 د.ب</option><option value="8.5">8.5 د.ب</option><option value="9">9 د.ب</option>
-<option value="9.5">9.5 د.ب</option><option value="10">10 د.ب</option><option value="10.5">10.5 د.ب</option>
-<option value="11">11 د.ب</option><option value="11.5">11.5 د.ب</option><option value="12">12 د.ب</option>
-<option value="12.5">12.5 د.ب</option><option value="13">13 د.ب</option><option value="13.5">13.5 د.ب</option>
-<option value="14">14 د.ب</option><option value="14.5">14.5 د.ب</option><option value="15">15 د.ب</option>
-<option value="15.5">15.5 د.ب</option><option value="16">16 د.ب</option><option value="16.5">16.5 د.ب</option>
-<option value="17">17 د.ب</option><option value="17.5">17.5 د.ب</option><option value="18">18 د.ب</option>
-<option value="18.5">18.5 د.ب</option><option value="19">19 د.ب</option><option value="19.5">19.5 د.ب</option>
-<option value="20">20 د.ب</option>
-</select>
+<select id="normalDiscountSelect" class="form-control" onchange="calculateNormalDiscount()"><option value="" disabled selected>أدخل بيانات العرض أولاً</option></select>
+<small id="normalDiscountLimit" role="status" style="display:block; margin-top:8px; font-weight:700; color:var(--text-sub); line-height:1.6"></small>
 <small id="normalMakingHint" style="display:block; color:var(--text-sub); font-size:0.8em; margin-top:5px;"></small>
 </div>
 <div class="form-group">
@@ -1842,7 +1828,7 @@ function openTaxPanel(kind) {
 function closeTaxPanel(){document.getElementById('taxPanel').style.display='none';}
 function chooseTaxPreset(){const v=document.getElementById('taxPreset').value;if(v!=='custom')document.getElementById('taxRate').value=v;else document.getElementById('taxRate').focus();}
 function saveTaxSettings(){const field=document.getElementById('taxRate');const r=Number(field.value);if(field.value===''||!Number.isFinite(r)||r<0||r>=100){alert(taxUI().invalid);return;}
- goldData.taxRate=r;goldData.taxMethod=document.getElementById('taxMethod').value;saveLocalData();renderTaxLabels();
+ goldData.taxRate=r;goldData.taxMethod=document.getElementById('taxMethod').value;saveLocalData();renderTaxLabels();updateNormalDiscountOptions();
  const a=document.getElementById('summaryBox1'),b=document.getElementById('summaryBox2');
  if(a.dataset.quote&&a.style.display!=='none'){const q=JSON.parse(a.dataset.quote);updateSummaryBox1(...q);renderQuotedChargeBreakdown(q[1],q[0],q[3]);}
  if(a.dataset.quote&&a.style.display!=='none')toggleDiscountType();
@@ -1869,7 +1855,7 @@ function validMaking(v){return v!==null&&v!==undefined&&v!==''&&Number.isFinite(
 function currentMaking(){const e=document.getElementById('makingInput');return document.getElementById('makingKnown').checked&&validMaking(e.value)?Number(e.value):null;}
 function makingReady(){return !document.getElementById('makingKnown').checked||currentMaking()!==null;}
 function setMaking(v){const known=validMaking(v);document.getElementById('makingKnown').checked=known;document.getElementById('makingInput').value=known?String(v):'';renderMakingControls();}
-function renderMakingControls(){const t=mkText(),enabled=document.getElementById('makingKnown').checked,fee=currentMaking(),w=Number(document.getElementById('totalWeight').value)||0,c=goldData.currentLang==='ar'?'د.ب':'BHD';document.getElementById('makingFields').hidden=!enabled;document.getElementById('makingToggleText').textContent=t.toggle;document.getElementById('makingInputLabel').textContent=t.input;document.getElementById('makingHint').textContent=t.hint;document.getElementById('makingTotalPreview').textContent=!enabled?'':fee===null?t.invalid:t.total+': '+quoteNumber(fee*w)+' '+c;document.getElementById('makingInput').setAttribute('aria-invalid',String(enabled&&fee===null));const l=translations[goldData.currentLang];document.getElementById('secTitle2').textContent=enabled?t.section:l.secTitle2;document.getElementById('lblNormalDiscount').textContent=enabled?t.select:l.lblNormalDiscount;document.getElementById('normalMakingHint').textContent=enabled?t.normal:t.oldNormal;const select=document.getElementById('normalDiscountSelect');let zero=select.querySelector('option[value="0"]');if(!zero){zero=new Option('0 BHD','0');select.prepend(zero);}zero.hidden=!enabled;zero.disabled=!enabled;if(!enabled&&select.value==='0')select.value='2';}
+function renderMakingControls(){const t=mkText(),enabled=document.getElementById('makingKnown').checked,fee=currentMaking(),w=Number(document.getElementById('totalWeight').value)||0,c=goldData.currentLang==='ar'?'د.ب':'BHD';document.getElementById('makingFields').hidden=!enabled;document.getElementById('makingToggleText').textContent=t.toggle;document.getElementById('makingInputLabel').textContent=t.input;document.getElementById('makingHint').textContent=t.hint;document.getElementById('makingTotalPreview').textContent=!enabled?'':fee===null?t.invalid:t.total+': '+quoteNumber(fee*w)+' '+c;document.getElementById('makingInput').setAttribute('aria-invalid',String(enabled&&fee===null));const l=translations[goldData.currentLang];document.getElementById('secTitle2').textContent=enabled?t.section:l.secTitle2;document.getElementById('lblNormalDiscount').textContent=enabled?t.select:l.lblNormalDiscount;document.getElementById('normalMakingHint').textContent=enabled?t.normal:t.oldNormal;updateNormalDiscountOptions();}
 function makingChanged(){renderMakingControls();saveDraft();const b=document.getElementById('summaryBox1');if(!makingReady()){refreshActiveDiscountQuote();setDiscountNote(mkText().invalid);return;}if(discountInputs())calculateProfit(true);else if(b.dataset.quote)refreshActiveDiscountQuote();}
 function makingStatus(net,known){const t=mkText();return known?(Math.abs(net)<0.0005?t.neutral:net>0?t.positive:t.negative):quoteStatusLegacy(net);}
 function savedQuote(shop) {
@@ -2024,7 +2010,7 @@ function clearAllData() {
     renderComparisonTable(); renderBullionTable(); renderJewelryTable();
     calculateBullionMetrics(); calculateJewelryMetrics();
     document.getElementById('comparisonSection').style.display = 'none';
-    setMaking(null);document.getElementById('shopNameInput').value = ''; document.getElementById('totalWeight').value = ''; document.getElementById('totalPrice').value = '';
+    setMaking(null);document.getElementById('shopNameInput').value = ''; document.getElementById('totalWeight').value = ''; document.getElementById('totalPrice').value = '';updateNormalDiscountOptions();
     document.getElementById('bullion-price').value = ''; document.getElementById('bullion-weight').value = '';
     document.getElementById('jewelry-price').value = ''; document.getElementById('jewelry-weight').value = '';
     document.getElementById('adoptedWeightDisplayNormal').value = ''; document.getElementById('adoptedWeightDisplayAdvanced').value = '';
@@ -2072,6 +2058,8 @@ usageGuideContent.hi[3].push(['11. मोबाइल टूल्स और न
 const negotiationGuide = {ar:['المظهر وسعر التفاوض','المظهر يتبع إعدادات الجهاز تلقائياً. زر المظهر ينتقل بين حسب النظام، النهاري والليلي. السعر النهائي بعد الخصم داخل المربع البارز هو السعر المقترح للتفاوض للقطعة كاملة وليس سعر الغرام.'],en:['Appearance and negotiation price','Appearance follows your device by default. The theme button cycles system, light and dark. The highlighted final discounted price is the proposed negotiation price for the entire item, not one gram.'],hi:['थीम और बातचीत की कीमत','थीम डिफ़ॉल्ट रूप से डिवाइस का अनुसरण करती है। बटन सिस्टम, दिन और रात के रूप बदलता है। प्रमुख अंतिम कीमत पूरी वस्तु के लिए बातचीत की प्रस्तावित कीमत है, प्रति ग्राम नहीं।']};
 Object.keys(negotiationGuide).forEach(lang=>usageGuideContent[lang][3].push(negotiationGuide[lang]));
 let usageGuidePreviousFocus = null;
+const discountCeilingGuide={ar:['الحد الأقصى لسعر التفاوض','تتغير قائمة الخصم العادي تلقائياً بحسب سعر السوق والوزن والعرض الأصلي والمصنعية والضريبة. لا يظهر خيار يؤدي إلى سعر يساوي العرض الأصلي أو يتجاوزه. عند معرفة المصنعية تختار فائدة المحل فقط؛ تدخل المصنعية والضريبة في حساب الحد. إذا لم يوجد خصم متاح لا يعرض الموقع سعراً تفاوضياً جديداً.'],en:['Negotiation price ceiling','The normal discount list adapts to market price, weight, original quote, making charges and tax. No option can equal or exceed the original quote. When making charges are known, the list contains only shop margins, with charges and tax included in the limit. If no discount is possible, no new negotiation price is shown.'],hi:['बातचीत की कीमत की सीमा','सामान्य छूट सूची बाजार मूल्य, वजन, मूल प्रस्ताव, मेकिंग चार्ज और कर के अनुसार बदलती है। कोई विकल्प मूल कीमत के बराबर या उससे अधिक नहीं है। मेकिंग चार्ज ज्ञात होने पर केवल दुकान का मार्जिन चुना जाता है। छूट संभव नहीं होने पर नई बातचीत कीमत नहीं दिखाई जाती।']};
+Object.keys(discountCeilingGuide).forEach(lang=>usageGuideContent[lang][3].push(discountCeilingGuide[lang]));
 function renderUsageGuide() {
     const [title,intro,close,originalSections] = usageGuideContent[goldData.currentLang] || usageGuideContent.ar;
     const tt=taxUI();const sections=originalSections.map((row,i)=>i===3?[row[0],tt.hint+' '+taxDescription()+'. '+tt.breakHint+' '+tt.net+' = '+tt.gross+' − '+tt.tax+'.']:row);
@@ -2148,6 +2136,7 @@ async function fetchHistoricalPrice(section) {
                 priceField.value = parseFloat(displayPrice.toFixed(3));
                 priceField.readOnly = true; priceField.style.backgroundColor = 'var(--bg-readonly)';
                 setStatus(`✅ تم جلب السعر التاريخي (${dateStr}): سعر 24 = ${roundedPrice} د.ب`, 'success');
+                refreshActiveDiscountQuote();
             } else {
                 if (section === 'bullion') bullionHistoricalPrice = roundedPrice;
                 else if (section === 'jewelry') jewelryHistoricalPrice = roundedPrice;
@@ -3100,6 +3089,7 @@ function togglePriceSource() {
     }
     if(source==='manual')updateManualPriceStatus();
     if(source==='auto'&&!livePrices[24])fetchGoldPrices();
+    refreshActiveDiscountQuote();
 }
 function toggleBullionPriceSource() {
     const source = document.querySelector('input[name="bullionPriceSource"]:checked').value;
@@ -3161,7 +3151,7 @@ async function fetchGoldPrices() {
 }
 function setStatus(text, type) { const sw = document.getElementById('statusWrapper'); document.getElementById('statusText').innerText = text; sw.style.borderColor = type === 'success' ? 'var(--success)' : 'var(--danger)'; sw.style.color = type === 'success' ? 'var(--success)' : 'var(--danger)'; }
 function setLoadingState(isLoading) { const btn = document.getElementById('btnRefresh'); btn.disabled = isLoading; btn.innerText = isLoading ? "..." : translations[goldData.currentLang].btnRefresh; }
-function updateSelectedPrice() { const source = document.querySelector('input[name="priceSource"]:checked').value; const di = document.getElementById('marketPriceDisplay'); if (source === 'auto') { di.value = livePrices[document.getElementById('carat').value] || ''; di.readOnly = true; di.style.backgroundColor = "var(--bg-readonly)"; } else if (source === 'manual') { di.readOnly = false; di.style.backgroundColor = "var(--bg-card)"; } else if (source === 'historical') { di.readOnly = true; di.style.backgroundColor = "var(--bg-readonly)"; const carat = document.getElementById('carat').value; if (livePrices[carat]) di.value = livePrices[carat]; } }
+function updateSelectedPrice() { const source = document.querySelector('input[name="priceSource"]:checked').value; const di = document.getElementById('marketPriceDisplay'); if (source === 'auto') { di.value = livePrices[document.getElementById('carat').value] || ''; di.readOnly = true; di.style.backgroundColor = "var(--bg-readonly)"; } else if (source === 'manual') { di.readOnly = false; di.style.backgroundColor = "var(--bg-card)"; } else if (source === 'historical') { di.readOnly = true; di.style.backgroundColor = "var(--bg-readonly)"; const carat = document.getElementById('carat').value; if (livePrices[carat]) di.value = livePrices[carat]; } refreshActiveDiscountQuote(); }
 function updateBullionMarketPriceField() { const source = document.querySelector('input[name="bullionPriceSource"]:checked').value; const field = document.getElementById('bullion-market-price'); if (source === 'auto') { field.value = livePrices[24] || ''; field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } else if (source === 'manual') { field.readOnly = false; field.style.backgroundColor = 'var(--bg-card)'; if (bullionManualPrice) field.value = bullionManualPrice; } else if (source === 'historical') { if (bullionHistoricalPrice) field.value = bullionHistoricalPrice.toFixed(3); field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } calculateBullionMetrics(); }
 function updateJewelryMarketPriceField() { const source = document.querySelector('input[name="jewelryPriceSource"]:checked').value; const field = document.getElementById('jewelry-market-price'); if (source === 'auto') { field.value = livePrices[24] || ''; field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } else if (source === 'manual') { field.readOnly = false; field.style.backgroundColor = 'var(--bg-card)'; if (jewelryManualPrice) field.value = jewelryManualPrice; } else if (source === 'historical') { if (jewelryHistoricalPrice) field.value = jewelryHistoricalPrice.toFixed(3); field.readOnly = true; field.style.backgroundColor = 'var(--bg-readonly)'; } calculateJewelryMetrics(); }
 function selectJewelryCarat(carat, element) { document.querySelectorAll('#jewelryCaratSelector .carat-option').forEach(el => el.classList.remove('active')); element.classList.add('active'); document.getElementById('jewelry-selected-carat').value = carat; calculateJewelryMetrics(); }
@@ -3294,21 +3284,72 @@ function discountLabels() {
 }
 function discountInputs(){const m=Number(document.getElementById('marketPriceDisplay').value),w=Number(document.getElementById('totalWeight').value),o=Number(document.getElementById('totalPrice').value);return makingReady()&&[m,w,o].every(x=>Number.isFinite(x)&&x>0)?{m,w,o}:null;}
 function currentDiscountMode(){const mode=document.querySelector('input[name="discountType"]:checked')?.value;return ['normal','break','half'].includes(mode)?mode:'normal';}
+function normalDiscountBounds(m,w,o,fraction,fixedMaking=null){
+    const known=validMaking(fixedMaking),base=m+(known?Number(fixedMaking):0);
+    const valid=[m,w,o,fraction,base].every(Number.isFinite)&&m>0&&w>0&&o>0&&fraction>=0&&fraction<1;
+    if(!valid)return null;
+    const ceiling=o-0.001;
+    const raw=known?ceiling/w*(1-fraction)-base:ceiling/w-m;
+    const totalFor=a=>(known?(base+a)/(1-fraction):m+a)*w;
+    if(!Number.isFinite(raw)||raw<0||totalFor(0)>ceiling+1e-9)return {max:null,totalFor,ceiling};
+    let max=Math.floor(raw*1000)/1000;
+    if(totalFor(max)>ceiling+1e-9)max-=0.001;
+    return {max:max>=0?max:null,totalFor,ceiling};
+}
+function discountLimitText(){return ({
+ ar:{wait:'أدخل سعر السوق والوزن والسعر الأصلي أولاً.',none:'لا توجد إضافة أو فائدة غير سالبة تجعل السعر أقل من العرض الأصلي. لا يوجد خصم متاح بهذا الخيار.',autoNone:'لا يمكن تقديم سعر أقل بهذا الخيار؛ السعر الأصلي لن يرتفع.',max:'أقصى قيمة مسموحة لكل غرام',original:'سقف السعر الأصلي',lower:'جميع الخيارات أقل من السعر الأصلي.',currency:'د.ب'},
+ en:{wait:'Enter the market price, weight and original quote first.',none:'No nonnegative markup or margin can produce a price below the original quote. No discount is available in this mode.',autoNone:'This option cannot offer a lower price; the original quote will not be increased.',max:'Maximum allowed per gram',original:'Original price ceiling',lower:'All options are below the original price.',currency:'BHD'},
+ hi:{wait:'पहले बाजार मूल्य, वजन और मूल प्रस्ताव भरें।',none:'कोई गैर-ऋणात्मक अतिरिक्त राशि या मार्जिन मूल प्रस्ताव से कम कीमत नहीं देता। इस विकल्प में छूट उपलब्ध नहीं है।',autoNone:'इस विकल्प से कम कीमत नहीं मिल सकती; मूल कीमत नहीं बढ़ाई जाएगी।',max:'प्रति ग्राम अधिकतम अनुमत राशि',original:'मूल कीमत की सीमा',lower:'सभी विकल्प मूल कीमत से कम हैं।',currency:'BHD'}
+ })[goldData.currentLang]||{};}
+function updateNormalDiscountOptions(){
+    const select=document.getElementById('normalDiscountSelect'),button=document.getElementById('btnCalcNormal'),hint=document.getElementById('normalDiscountLimit');
+    const d=discountInputs(),l=discountLimitText(),old=select.value;
+    const bounds=d?normalDiscountBounds(d.m,d.w,d.o,taxFraction(),currentMaking()):null;
+    const max=bounds?.max??null;
+    const amounts=[];
+    if(max!==null){
+        // Keep half-dinar choices, with a bounded list for unusually large quotations.
+        const step=Math.max(0.5,Math.ceil(max/200*2)/2);
+        for(let a=0;a<=max&&amounts.length<=201;a+=step)amounts.push(a);
+        if(!amounts.includes(max))amounts.push(max);
+    }
+    const values=amounts.map(a=>String(a));
+    const signature=JSON.stringify([goldData.currentLang,values]);
+    if(select.dataset.limitSignature!==signature){
+        select.replaceChildren();
+        if(!amounts.length){const opt=new Option(d?l.none:l.wait,'');opt.disabled=true;select.add(opt);}
+        else {
+            for(const a of amounts){const opt=new Option(`${a.toFixed(3)} ${l.currency}`,String(a));select.add(opt);}
+            const fallback=amounts.filter(a=>a<=2).at(-1)??amounts[0];
+            select.value=values.includes(old)?old:String(fallback);
+        }
+        select.dataset.limitSignature=signature;
+    }
+    select.disabled=!amounts.length;button.disabled=!amounts.length;
+    hint.textContent=!d?l.wait:!amounts.length?l.none:`${l.max}: ${max.toFixed(3)} ${l.currency} — ${l.original}: ${d.o.toFixed(3)} ${l.currency}. ${l.lower}`;
+    return bounds;
+}
 function discountPlan(m,w,o,mode,addition,minMarkup,requestedCut,fraction,fixedMaking=null){
     const known=validMaking(fixedMaking),fixed=known?Number(fixedMaking):0,base=m+fixed;
     const originalGram=o/w, gross=originalGram-m, net=originalGram*(1-fraction)-base;
     const maxCut=Math.max(0,gross-minMarkup);
     let gram=originalGram, reason='', appliedCut=0;
-    if(mode==='normal'){gram=known?(base+Math.max(0,addition))/(1-fraction):m+Math.max(0,addition);if(gram>originalGram){gram=originalGram;reason='capped';}}
+    if(mode==='normal'){
+        const bounds=normalDiscountBounds(m,w,o,fraction,fixedMaking);
+        if(!bounds||bounds.max===null){reason='noRoom';}
+        else {const requested=Number.isFinite(addition)?Math.max(0,addition):0;const allowed=Math.min(requested,bounds.max);gram=known?(base+allowed)/(1-fraction):m+allowed;if(requested>bounds.max)reason='limit';}
+    }
     else if(mode==='break'||mode==='half'){
         if(net<=1e-9){reason='noProfit';}
         else {gram=(base+(mode==='half'?net/2:0))/(1-fraction);}
     }
-    const total=Math.min(o,gram*w);
-    return {gram:total/w,total,maxCut,reason,appliedCut,netPerGram:total/w*(1-fraction)-base};
+    let total=Math.min(o,gram*w);
+    // Never manufacture a discount or advertise an unchanged/higher price as a new offer.
+    if(!Number.isFinite(total)||total<=0||o-total<0.001-1e-9){total=o;reason=reason||'noRoom';}
+    return {gram:total/w,total,maxCut,reason,appliedCut,netPerGram:total/w*(1-fraction)-base,available:o-total>=0.001-1e-9};
 }
 function setDiscountNote(message){const n=document.getElementById('discountAutoNote');n.textContent=message||'';n.style.display=message?'block':'none';}
-function clearDiscountResult(){const b=document.getElementById('summaryBox2');b.style.display='none';delete b.dataset.discount;for(const id of ['gramWithProfit','totalWithProfit']){const el=document.getElementById(id);el.textContent='—';el.parentElement.classList.remove('active');el.parentElement.querySelectorAll('.profit-msg,.price-note-discount,.price-note-original').forEach(x=>x.remove());}}
+function clearDiscountResult(){const b=document.getElementById('summaryBox2');b.style.display='none';delete b.dataset.discount;document.getElementById('simpleShopAfter').innerHTML='';for(const id of ['gramWithProfit','totalWithProfit']){const el=document.getElementById(id);el.textContent='—';el.parentElement.classList.remove('active');el.parentElement.querySelectorAll('.profit-msg,.price-note-discount,.price-note-original').forEach(x=>x.remove());}}
 function toggleDiscountType(){
     const mode=currentDiscountMode();
     document.getElementById('discountNormalSection').style.display=mode==='normal'?'block':'none';
@@ -3337,7 +3378,8 @@ function updateDiscountTypeStatus(){
     const valid=!!discountInputs();
     document.querySelectorAll('#discountTypeContainer input').forEach(el=>{el.disabled=false;el.closest('label').classList.remove('disabled');});
     document.getElementById('discountTypeDisabledMsg').style.display='none';
-    ['normalDiscountSelect','minProfitSelect','btnCalcNormal'].forEach(id=>document.getElementById(id).disabled=!valid);
+    document.getElementById('minProfitSelect').disabled=!valid;
+    updateNormalDiscountOptions();
     updateDiscountFieldStatus();
 }
 function refreshDiscountLabels(){const l=discountLabels();document.getElementById('discountBreakText').textContent=l.break;document.getElementById('discountHalfText').textContent=l.half;}
@@ -3461,12 +3503,13 @@ function renderProfitBreakdownCard2(marketPrice, weight, totalCost) {
     renderQuotedChargeBreakdown(weight, marketPrice, totalCost, 'profitPerGramBreakdownText');
 }
 function calculateSelectedDiscount(){
-    const d=discountInputs();if(!d){clearDiscountResult();setDiscountNote(discountLabels().waiting);return;}
+    const d=discountInputs();updateNormalDiscountOptions();if(!d){clearDiscountResult();setDiscountNote(discountLabels().waiting);return;}
     const mode=currentDiscountMode(), l=discountLabels(), currency=goldData.currentLang==='ar'?'د.ب':'BHD';
     const addition=Number(document.getElementById('normalDiscountSelect').value)||0;
     const minMarkup=Number(document.getElementById('minProfitSelect').value)||0;
     const requested=Math.max(0,Number(document.getElementById('customProfit').value)||0);
     const plan=discountPlan(d.m,d.w,d.o,mode,addition,minMarkup,requested,taxFraction(),currentMaking());
+    if(!plan.available){clearDiscountResult();setDiscountNote(mode==='normal'?discountLimitText().none:discountLimitText().autoNone);return;}
     const money=n=>n.toFixed(3), value=n=>`<bdi>${money(n)}</bdi> <span class="currency">${currency}</span>`;
     document.getElementById('gramWithProfit').innerHTML=value(plan.gram);
     document.getElementById('totalWithProfit').innerHTML=value(plan.total);
@@ -3482,11 +3525,12 @@ function calculateSelectedDiscount(){
     updateSummaryBox2(d.m,d.w,plan.total);
 }
 function refreshActiveDiscountQuote(){
+    updateNormalDiscountOptions();
     const b=document.getElementById('summaryBox1');if(b.style.display==='none'||!b.dataset.quote)return;
     if(discountInputs())calculateProfit(true);
     else {b.style.display='none';delete b.dataset.quote;clearDiscountResult();document.getElementById('saveContainer').style.display='none';document.getElementById('pricePerGramStore').textContent='—';document.getElementById('simpleMarketValue').textContent='';document.getElementById('box1_1').classList.remove('simple-subgram','active');document.getElementById('box1_1').querySelectorAll('.smart-note,.smart-subtitle,.gram-breakdown-note,.small-weight-note,.status-inline,.simple-subgram-price').forEach(e=>e.remove());document.getElementById('profitOnly').innerHTML='';}
 }
-['marketPriceDisplay','totalWeight','totalPrice'].forEach(id=>document.getElementById(id).addEventListener('change',refreshActiveDiscountQuote));
+['marketPriceDisplay','totalWeight','totalPrice'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',refreshActiveDiscountQuote);el.addEventListener('change',refreshActiveDiscountQuote);});
 function calculateNormalDiscount(){if(currentDiscountMode()==='normal')toggleDiscountType();}
 function calculateCustomPrice(){ /* Legacy hidden controls; advanced discount is no longer available. */ }
 
